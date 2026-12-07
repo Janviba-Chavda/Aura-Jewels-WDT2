@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Jewels | Royal Heritage & Fine Jewellery</title>
+
+    <!-- Google Fonts: Cinzel & Cormorant Garamond for royal headings, Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- External CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= PRELOADER (LOADING SCREEN) ================= -->
+    <div class="preloader" id="preloader">
+        <div class="loader-box">
+            <svg class="loader-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <polygon points="20,2 34,10 38,20 34,30 20,38 6,30 2,20 6,10" stroke="currentColor" stroke-width="1.3"/>
+                <polygon points="20,8 29,20 20,32 11,20" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+            </svg>
+            <div class="loader-ring"></div>
+            <p class="loader-text">AURA JEWELS</p>
+        </div>
+    </div>
+
+
+    <!-- ================= STICKY NAVBAR ================= -->
+    <header class="navbar" id="navbar">
+        <!-- Custom SVG Emblem + Brand Wordmark -->
+        <a href="#home" class="logo">
+            <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <polygon points="20,2 34,10 38,20 34,30 20,38 6,30 2,20 6,10" stroke="currentColor" stroke-width="1.4"/>
+                <polygon points="20,8 29,20 20,32 11,20" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="20" cy="20" r="2.3" fill="currentColor"/>
+            </svg>
+            <span class="brand-text">
+                <span class="brand-name">AURA</span>
+                <span class="brand-sub">ROYAL JEWELS</span>
+            </span>
+        </a>
+
+        <!-- Navigation Menu Links -->
+        <nav class="nav-menu" id="navMenu">
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#lookbook" class="nav-link">Lookbook</a></li>
+                <li><a href="#collection" class="nav-link">Collection</a></li>
+                <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><a href="signin.html" class="nav-link">Sign in</a></li>
+            </ul>
+        </nav>
+
+        <!-- Right Controls: Profile Icon, Theme Toggle & Mobile Menu Button -->
+        <div class="nav-actions">
+            <a href="profile.html" class="icon-action-btn" aria-label="Open Profile Page" title="My Royal Profile">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" title="Toggle Light / Dark Mode">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+        <div class="hero-card">
+            <p class="hero-eyebrow">HERITAGE FINE JEWELLERY</p>
+            <h1>Shine With Your <em>Own Royal Aura</em></h1>
+
+            <!-- Typing text effect -->
+            <p class="hero-typing">
+                Crafted for <span id="typingText"></span><span class="typing-cursor">|</span>
+            </p>
+
+            <p class="hero-description">
+                Discover elegant jewellery designed to make every moment special.
+                From timeless royal classics to modern diamond designs, find the
+                perfect piece that reflects your grace and style.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#collection" class="btn btn-primary">Explore Collection</a>
+                <a href="#lookbook" class="btn btn-outline">View Royal Lookbook</a>
+            </div>
+
+            <div class="hero-pillars">
+                <span>BIS Hallmarked Gold</span>
+                <span class="pillar-dot"></span>
+                <span>IGI Certified Diamonds</span>
+                <span class="pillar-dot"></span>
+                <span>Rajkot Atelier</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SIGNATURE ROYAL EDITS (LOOKBOOK) ================= -->
+    <section class="section section-alt" id="lookbook">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-eyebrow">ROYAL EDITS</p>
+                <h2>Signature Collections</h2>
+                <div class="royal-divider"><span></span></div>
+                <p class="section-subtitle">Explore curated jewellery themes crafted for weddings, festivities, and timeless daily luxury</p>
+            </div>
+
+            <div class="lookbook-grid">
+                <!-- Lookbook Card 1 -->
+                <a href="#collection" class="lookbook-card reveal" data-filter="bridal">
+                    <div class="lookbook-media">
+                        <img src="images/bridal-meenakari-set.jpg" alt="Maharani Bridal Heritage Sets" loading="lazy">
+                    </div>
+                    <div class="lookbook-caption">
+                        <span class="lookbook-tag">ROYAL BRIDAL</span>
+                        <h3>The Maharani Edit</h3>
+                        <p>Grand wedding chokers &amp; Meenakari heirlooms</p>
+                    </div>
+                </a>
+
+                <!-- Lookbook Card 2 -->
+                <a href="#collection" class="lookbook-card reveal" data-filter="necklaces">
+                    <div class="lookbook-media">
+                        <img src="images/necklace-temple-haram.jpg" alt="22K Royal Gold Temple Necklaces" loading="lazy">
+                    </div>
+                    <div class="lookbook-caption">
+                        <span class="lookbook-tag">HERITAGE GOLD</span>
+                        <h3>Golden Sovereign</h3>
+                        <p>Luminous temple harams &amp; sculpted 22K chains</p>
+                    </div>
+                </a>
+
+                <!-- Lookbook Card 3 -->
+                <a href="#collection" class="lookbook-card reveal" data-filter="rings">
+                    <div class="lookbook-media">
+                        <img src="images/ring-emerald-halo.jpg" alt="Fine Gemstone & Diamond Rings" loading="lazy">
+                    </div>
+                    <div class="lookbook-caption">
+                        <span class="lookbook-tag">RARE GEMSTONES</span>
+                        <h3>Crown Solitaires</h3>
+                        <p>Emerald, Polki &amp; diamond rings for lifelong vows</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= OUR COLLECTION SECTION (30 PIECES - 6 PER CATEGORY) ================= -->
+    <section class="section" id="collection">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-eyebrow">CURATED CATALOGUE</p>
+                <h2>Our Collection</h2>
+                <div class="royal-divider"><span></span></div>
+                <p class="section-subtitle">Find Your Perfect Shine Across 30 Handcrafted Royal Pieces</p>
+            </div>
+
+            <!-- Category Filter Buttons and Search Box -->
+            <div class="filter-bar reveal">
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" data-category="all">All Pieces</button>
+                    <button type="button" class="filter-btn" data-category="rings">Rings (6)</button>
+                    <button type="button" class="filter-btn" data-category="necklaces">Necklaces (6)</button>
+                    <button type="button" class="filter-btn" data-category="earrings">Earrings (6)</button>
+                    <button type="button" class="filter-btn" data-category="bracelets">Bracelets (6)</button>
+                    <button type="button" class="filter-btn" data-category="bridal">Bridal Sets (6)</button>
+                </div>
+
+                <div class="search-box">
+                    <svg class="icon-svg search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search ring, haram, jhumka, kundan...">
+                </div>
+            </div>
+
+            <p class="filter-message" id="filterMessage">Showing 30 jewellery piece(s)</p>
+
+            <!-- Product Cards Grid: 6 Rings, 6 Necklaces, 6 Earrings, 6 Bracelets, 6 Bridal Sets -->
+            <div class="product-grid" id="collectionGrid">
+
+                <!-- ===== RINGS (1-6) ===== -->
+                <article class="product-card collection-card reveal"
+                    data-category="rings"
+                    data-tag="RINGS"
+                    data-desc="A sparkling round diamond ring surrounded by a pavé halo and set on warm 18K gold over deep maroon velvet."
+                    data-material="18K Gold • 0.65ct VVS Diamond Halo"
+                    data-best="Engagements, festive celebrations"
+                    data-care="Clean gently with mild soap and store in a velvet box">
+                    <div class="product-image">
+                        <img src="images/ring-diamond-velvet-halo.jpg" alt="Velvet Diamond Halo Ring" loading="lazy">
+                        <span class="category-badge">Ring</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Velvet Diamond Halo Ring</h3>
+                        <p class="product-meta">18K Gold • 0.65ct Diamond Halo</p>
+                        <p class="price">₹68,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="rings"
+                    data-tag="RINGS"
+                    data-desc="A luminous halo engagement ring crafted in 18K white and rose gold with a brilliant center diamond and split shank."
+                    data-material="18K Gold • 0.75ct Halo Diamonds"
+                    data-best="Engagements, milestone gifts"
+                    data-care="Avoid harsh chemicals and wipe with a micro-cloth">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop" alt="Princess Halo Ring" loading="lazy">
+                        <span class="category-badge">Ring</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Princess Halo Ring</h3>
+                        <p class="product-meta">18K Gold • 0.75ct Halo Cut</p>
+                        <p class="price">₹94,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="rings"
+                    data-tag="RINGS"
+                    data-desc="A majestic Zambian emerald-cut cocktail ring framed by a double halo of sparkling white diamonds in 18K gold."
+                    data-material="18K Yellow Gold • Zambian Emerald"
+                    data-best="Receptions, heirloom collection"
+                    data-care="Keep dry and store away from hard gemstones">
+                    <div class="product-image">
+                        <img src="images/ring-emerald-halo.jpg" alt="Maharaja Emerald Halo Ring" loading="lazy">
+                        <span class="category-badge">Ring</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Maharaja Emerald Halo Ring</h3>
+                        <p class="product-meta">18K Gold • Zambian Emerald</p>
+                        <p class="price">₹82,400</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="rings"
+                    data-tag="RINGS"
+                    data-desc="An intricate 22K heritage gold statement ring handcrafted with uncut Polki diamonds and crimson ruby teardrops."
+                    data-material="22K Gold • Uncut Polki &amp; Ruby"
+                    data-best="Weddings, festive celebrations"
+                    data-care="Store in a soft silk pouch away from perfume">
+                    <div class="product-image">
+                        <img src="images/ring-kundan-polki.jpg" alt="Noor Kundan Polki Ring" loading="lazy">
+                        <span class="category-badge">Ring</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Noor Kundan Polki Ring</h3>
+                        <p class="product-meta">22K Gold • Polki &amp; Ruby</p>
+                        <p class="price">₹41,800</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="rings"
+                    data-tag="RINGS"
+                    data-desc="An ornate 18K yellow gold cocktail ring featuring an emerald-cut Zambian emerald framed by fine diamond accents."
+                    data-material="18K Gold • Natural Zambian Emerald"
+                    data-best="Festive evenings, heirloom gifts"
+                    data-care="Avoid hard knocks and chemicals">
+                    <div class="product-image">
+                        <img src="images/ring-zambian-emerald.jpg" alt="Royal Zambian Emerald Ring" loading="lazy">
+                        <span class="category-badge">Ring</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Royal Zambian Emerald Ring</h3>
+                        <p class="product-meta">18K Gold • Emerald &amp; Halo</p>
+                        <p class="price">₹86,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="rings"
+                    data-tag="RINGS"
+                    data-desc="A close-up carved 22K gold bridal ring inlaid with rich crimson ruby drops, Meenakari enamel, and Polki petals."
+                    data-material="22K Gold • Crimson Ruby &amp; Enamel"
+                    data-best="Bridal gifting, royal occasions"
+                    data-care="Keep in individual velvet ring slots">
+                    <div class="product-image">
+                        <img src="images/ring-ruby-meenakari.jpg" alt="Maharani Ruby Filigree Ring" loading="lazy">
+                        <span class="category-badge">Ring</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Maharani Ruby Filigree Ring</h3>
+                        <p class="product-meta">22K Gold • Ruby &amp; Meenakari</p>
+                        <p class="price">₹58,200</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- ===== NECKLACES (7-12) ===== -->
+                <article class="product-card collection-card reveal"
+                    data-category="necklaces"
+                    data-tag="NECKLACES"
+                    data-desc="A heavyweight 22K gold Byzantine chain paired with an engraved royal floral medallion pendant."
+                    data-material="22K Hallmarked Gold • 18.4g"
+                    data-best="Festivals, auspicious occasions"
+                    data-care="Keep dry in an airtight velvet box">
+                    <div class="product-image">
+                        <img src="images/necklace-gold-medallion.jpg" alt="Sovereign 22K Gold Medallion" loading="lazy">
+                        <span class="category-badge">Necklace</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Sovereign 22K Medallion</h3>
+                        <p class="product-meta">22K Gold • 18.4g Filigree</p>
+                        <p class="price">₹1,38,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="necklaces"
+                    data-tag="NECKLACES"
+                    data-desc="A ceremonial Golden Blossom Temple Haram sculpted with lotus motifs, ruby cabochons, and antique matte gold polish."
+                    data-material="22K Antique Temple Gold • 34.5g"
+                    data-best="South Indian &amp; royal weddings"
+                    data-care="Store flat in a padded bridal trunk">
+                    <div class="product-image">
+                        <img src="images/necklace-temple-haram.jpg" alt="Golden Blossom Temple Haram" loading="lazy">
+                        <span class="category-badge">Necklace</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Golden Blossom Temple Haram</h3>
+                        <p class="product-meta">22K Temple Gold • 34.5g</p>
+                        <p class="price">₹2,62,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="necklaces"
+                    data-tag="NECKLACES"
+                    data-desc="A four-strand luminous South Sea pearl collar anchored by an ornate 22K gold bridal clasp."
+                    data-material="22K Gold • South Sea Pearls"
+                    data-best="Sangeet, formal evening galas"
+                    data-care="Wipe pearls gently with a dry cloth after wear">
+                    <div class="product-image">
+                        <img src="images/necklace-pearl-collar.jpg" alt="Chandni Pearl Gold Collar" loading="lazy">
+                        <span class="category-badge">Necklace</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Chandni Pearl Gold Collar</h3>
+                        <p class="product-meta">22K Gold • Four-Strand Pearl</p>
+                        <p class="price">₹1,14,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="necklaces"
+                    data-tag="NECKLACES"
+                    data-desc="An intricate antique Lakshmi lotus medallion pendant set with emerald and ruby stones on 22K matte gold."
+                    data-material="22K Heritage Gold • 14.8g Pendant"
+                    data-best="Festivals, traditional pujas"
+                    data-care="Keep dry in a velvet pendant box">
+                    <div class="product-image">
+                        <img src="images/necklace-lakshmi-pendant.jpg" alt="Antique Lakshmi Temple Pendant" loading="lazy">
+                        <span class="category-badge">Necklace</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Lakshmi Temple Pendant</h3>
+                        <p class="product-meta">22K Gold • Carved Lotus Motif</p>
+                        <p class="price">₹1,12,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="necklaces"
+                    data-tag="NECKLACES"
+                    data-desc="A hand-woven 22K gold Byzantine rope chain with a sculpted floral coin drop resting on deep maroon velvet."
+                    data-material="22K Gold • 16.0g Byzantine Weave"
+                    data-best="Festive sarees, auspicious gifting"
+                    data-care="Keep in a dry velvet box away from moisture">
+                    <div class="product-image">
+                        <img src="images/necklace-byzantine-chain.jpg" alt="Byzantine Heritage Gold Chain" loading="lazy">
+                        <span class="category-badge">Necklace</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Byzantine Heritage Gold Chain</h3>
+                        <p class="product-meta">22K Gold • 16.0g Rope Chain</p>
+                        <p class="price">₹1,22,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="necklaces"
+                    data-tag="NECKLACES"
+                    data-desc="A multi-strand South Sea pearl necklace centered with an engraved gold-and-diamond pearl brooch drop."
+                    data-material="22K Gold • Pearls &amp; Diamond Halo"
+                    data-best="Evening parties, wedding sangeet"
+                    data-care="Lay flat when storing to preserve pearl luster">
+                    <div class="product-image">
+                        <img src="images/necklace-pearl-brooch.jpg" alt="Basra Pearl Brooch Necklace" loading="lazy">
+                        <span class="category-badge">Necklace</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Basra Pearl Brooch Necklace</h3>
+                        <p class="product-meta">22K Gold • Pearl Centerpiece</p>
+                        <p class="price">₹98,400</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- ===== EARRINGS (13-18) ===== -->
+                <article class="product-card collection-card reveal"
+                    data-category="earrings"
+                    data-tag="EARRINGS"
+                    data-desc="Royal crescent Kundan Chandbalis handset with uncut Polki stones and cascading Basra-style pearl drops."
+                    data-material="22K Gold • Polki &amp; Natural Pearls"
+                    data-best="Weddings, festive evenings"
+                    data-care="Keep away from hairspray and perfume">
+                    <div class="product-image">
+                        <img src="images/earrings-kundan-chandbali.jpg" alt="Royal Kundan Chandbalis" loading="lazy">
+                        <span class="category-badge">Earrings</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Royal Kundan Chandbalis</h3>
+                        <p class="product-meta">22K Gold • Polki &amp; Pearls</p>
+                        <p class="price">₹78,900</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="earrings"
+                    data-tag="EARRINGS"
+                    data-desc="Heritage dome-shaped 22K gold Jhumka earrings with intricate peacock filigree and delicate gold bead fringes."
+                    data-material="22K Heritage Gold • 14.2g"
+                    data-best="Traditional celebrations, gifting"
+                    data-care="Store in separate velvet pouches">
+                    <div class="product-image">
+                        <img src="images/earrings-gold-jhumka.jpg" alt="Heritage Temple Jhumkas" loading="lazy">
+                        <span class="category-badge">Earrings</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Heritage Temple Jhumkas</h3>
+                        <p class="product-meta">22K Gold • 14.2g Filigree</p>
+                        <p class="price">₹1,06,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="earrings"
+                    data-tag="EARRINGS"
+                    data-desc="Lustrous South Sea pearl drop earrings suspended from cascading diamond clusters set in 18K gold."
+                    data-material="18K Gold • South Sea Pearls"
+                    data-best="Receptions, evening galas"
+                    data-care="Keep away from perfume">
+                    <div class="product-image">
+                        <img src="images/earrings-pearl-diamond-drop.jpg" alt="South Sea Pearl Drops" loading="lazy">
+                        <span class="category-badge">Earrings</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>South Sea Pearl Drops</h3>
+                        <p class="product-meta">18K Gold • Diamonds &amp; Pearls</p>
+                        <p class="price">₹42,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="earrings"
+                    data-tag="EARRINGS"
+                    data-desc="Hand-enamelled Jaipur emerald Meenakari Chandbalis finished with Polki diamonds and green emerald beads."
+                    data-material="22K Gold • Meenakari &amp; Emerald"
+                    data-best="Mehendi, royal weddings"
+                    data-care="Store dry in a padded velvet tray">
+                    <div class="product-image">
+                        <img src="images/earrings-emerald-meenakari.jpg" alt="Emerald Meenakari Drops" loading="lazy">
+                        <span class="category-badge">Earrings</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Emerald Meenakari Drops</h3>
+                        <p class="product-meta">22K Gold • Emerald Enamel</p>
+                        <p class="price">₹68,400</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="earrings"
+                    data-tag="EARRINGS"
+                    data-desc="Finely carved 22K gold bell jhumkas featuring floral stud tops, delicate sahara chains, and gold bead ghungroos."
+                    data-material="22K Gold • 11.6g Temple Craft"
+                    data-best="Festivals, auspicious gifting"
+                    data-care="Wipe gently with a soft micro-cloth">
+                    <div class="product-image">
+                        <img src="images/earrings-filigree-jhumka.jpg" alt="Filigree Gold Bell Jhumkas" loading="lazy">
+                        <span class="category-badge">Earrings</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Filigree Gold Bell Jhumkas</h3>
+                        <p class="product-meta">22K Gold • 11.6g Ghungroo</p>
+                        <p class="price">₹88,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="earrings"
+                    data-tag="EARRINGS"
+                    data-desc="Close-set 18K gold diamond cluster drops crowned with luminous round champagne South Sea pearls."
+                    data-material="18K Gold • 0.60ct Diamonds &amp; Pearls"
+                    data-best="Cocktail evenings, receptions"
+                    data-care="Keep in individual velvet slots">
+                    <div class="product-image">
+                        <img src="images/earrings-diamond-pearl-cluster.jpg" alt="Diamond Pearl Cluster Drops" loading="lazy">
+                        <span class="category-badge">Earrings</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Diamond Pearl Cluster Drops</h3>
+                        <p class="product-meta">18K Gold • 0.60ct Brilliants</p>
+                        <p class="price">₹61,900</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- ===== BRACELETS & BANGLES (19-24) ===== -->
+                <article class="product-card collection-card reveal"
+                    data-category="bracelets"
+                    data-tag="BRACELETS"
+                    data-desc="A pair of regal 22K gold Navratna Kada bangles set with nine auspicious gemstones and Jaipur Meenakari enamel."
+                    data-material="22K Gold • Nine Gemstones &amp; Enamel"
+                    data-best="Bridal trousseau, heirlooms"
+                    data-care="Avoid moisture and store in a fitted box">
+                    <div class="product-image">
+                        <img src="images/bracelet-navratna-kada.jpg" alt="Navratna Heritage Kada Pair" loading="lazy">
+                        <span class="category-badge">Bracelet</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Navratna Heritage Kada Pair</h3>
+                        <p class="product-meta">22K Gold • Nine Gemstones</p>
+                        <p class="price">₹1,65,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bracelets"
+                    data-tag="BRACELETS"
+                    data-desc="An exquisite 18K rose gold tennis bracelet lined with matching round-cut diamonds for continuous wrist sparkle."
+                    data-material="18K Rose Gold • 1.80ct Diamonds"
+                    data-best="Anniversaries, black-tie galas"
+                    data-care="Check clasp before wearing and store flat">
+                    <div class="product-image">
+                        <img src="images/bracelet-diamond-tennis.jpg" alt="Rose Gold Tennis Bracelet" loading="lazy">
+                        <span class="category-badge">Bracelet</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Rose Gold Tennis Bracelet</h3>
+                        <p class="product-meta">18K Rose Gold • 1.80ct Diamonds</p>
+                        <p class="price">₹1,48,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bracelets"
+                    data-tag="BRACELETS"
+                    data-desc="Intricately carved 22K gold heritage bangles accented with delicate diamond-cut floral motifs."
+                    data-material="22K Hallmarked Gold • 24.8g Pair"
+                    data-best="Weddings, festive celebrations"
+                    data-care="Store in a soft lined bangle box">
+                    <div class="product-image">
+                        <img src="images/bracelet-engraved-gold-bangles.jpg" alt="Engraved 22K Gold Bangles" loading="lazy">
+                        <span class="category-badge">Bracelet</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Engraved 22K Gold Bangles</h3>
+                        <p class="product-meta">22K Gold • 24.8g Carved Pair</p>
+                        <p class="price">₹1,92,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bracelets"
+                    data-tag="BRACELETS"
+                    data-desc="A single handcrafted Jaipur Meenakari gold Kada inlaid with crimson ruby, deep emerald, and natural pearl stones."
+                    data-material="22K Gold • Ruby, Emerald &amp; Enamel"
+                    data-best="Festivals, bridal stacking"
+                    data-care="Wipe gently after wear with a dry cloth">
+                    <div class="product-image">
+                        <img src="images/bracelet-meenakari-kada.jpg" alt="Jaipur Meenakari Gem Kada" loading="lazy">
+                        <span class="category-badge">Bracelet</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Jaipur Meenakari Gem Kada</h3>
+                        <p class="product-meta">22K Gold • Enamel &amp; Ruby</p>
+                        <p class="price">₹96,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bracelets"
+                    data-tag="BRACELETS"
+                    data-desc="A delicate 18K rose gold pavé diamond line bracelet offering brilliant four-prong sparkle for daily luxury."
+                    data-material="18K Rose Gold • 1.25ct Round Diamonds"
+                    data-best="Daily luxury, anniversary gifts"
+                    data-care="Store flat on velvet to protect prongs">
+                    <div class="product-image">
+                        <img src="images/bracelet-pave-diamond-line.jpg" alt="Pave Rose Gold Line Bracelet" loading="lazy">
+                        <span class="category-badge">Bracelet</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Pavé Rose Gold Line Bracelet</h3>
+                        <p class="product-meta">18K Rose Gold • 1.25ct Pavé</p>
+                        <p class="price">₹1,18,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bracelets"
+                    data-tag="BRACELETS"
+                    data-desc="A royal gemstone-studded 22K gold Kada bangle crafted with sapphire, citrine, ruby, and filigree engraving."
+                    data-material="22K Gold • Multi-Gemstone Setting"
+                    data-best="Heirloom gifting, festive wear"
+                    data-care="Keep dry in its velvet collector box">
+                    <div class="product-image">
+                        <img src="images/bracelet-gemstone-bangle.jpg" alt="Gemstone Heritage Gold Bangle" loading="lazy">
+                        <span class="category-badge">Bracelet</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Gemstone Heritage Gold Kada</h3>
+                        <p class="product-meta">22K Gold • Multi-Gemstones</p>
+                        <p class="price">₹89,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- ===== BRIDAL SETS (25-30) ===== -->
+                <article class="product-card collection-card reveal"
+                    data-category="bridal"
+                    data-tag="BRIDAL SET"
+                    data-desc="A regal Jaipur Meenakari &amp; Kundan bridal choker suite featuring emerald enamel, uncut Polki, and pearl tassels."
+                    data-material="22K Gold • Polki, Meenakari &amp; Emerald"
+                    data-best="Wedding pheras, royal bridal trousseau"
+                    data-care="Store flat in a velvet bridal case">
+                    <div class="product-image">
+                        <img src="images/bridal-meenakari-set.jpg" alt="Jaipur Maharani Meenakari Set" loading="lazy">
+                        <span class="category-badge">Bridal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Jaipur Maharani Meenakari Set</h3>
+                        <p class="product-meta">22K Gold • Polki &amp; Meenakari</p>
+                        <p class="price">₹3,45,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bridal"
+                    data-tag="BRIDAL SET"
+                    data-desc="An opulent royal Polki-and-pearl bridal choker set with emerald center accent, crafted for grand wedding ceremonies."
+                    data-material="22K Gold • Uncut Polki &amp; Pearls"
+                    data-best="Bridal wedding day, royal reception"
+                    data-care="Keep in a cushioned velvet bridal box">
+                    <div class="product-image">
+                        <img src="images/bridal-polki-pearl-choker.jpg" alt="Nizam Polki and Pearl Choker" loading="lazy">
+                        <span class="category-badge">Bridal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Nizam Polki &amp; Pearl Choker</h3>
+                        <p class="product-meta">22K Gold • Couture Bridal Choker</p>
+                        <p class="price">₹4,25,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bridal"
+                    data-tag="BRIDAL SET"
+                    data-desc="Our complete flagship bridal trousseau pairing the Nizam Polki choker, diamond halo ring, and engraved 22K gold bangles."
+                    data-material="22K Gold • Full Trousseau Collection"
+                    data-best="Complete bridal wedding suite"
+                    data-care="Store each piece in separate velvet trays">
+                    <div class="product-image">
+                        <img src="images/hero-royal-banner.jpg" alt="Royal Bridal Complete Trousseau" loading="lazy">
+                        <span class="category-badge">Bridal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Royal Bridal Complete Trousseau</h3>
+                        <p class="product-meta">22K Gold • Choker, Ring &amp; Bangles</p>
+                        <p class="price">₹5,40,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bridal"
+                    data-tag="BRIDAL SET"
+                    data-desc="An elaborate emerald-green Kundan bridal collar set with pearl fringes crafted by master Rajasthani karigars."
+                    data-material="22K Gold • Hand-Set Kundan &amp; Emerald"
+                    data-best="Bridal wedding day, sangeet"
+                    data-care="Keep away from moisture and sprays">
+                    <div class="product-image">
+                        <img src="images/bridal-emerald-kundan-choker.jpg" alt="Emerald Kundan Bridal Choker" loading="lazy">
+                        <span class="category-badge">Bridal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Emerald Kundan Bridal Choker</h3>
+                        <p class="product-meta">22K Gold • Emerald &amp; Polki</p>
+                        <p class="price">₹2,95,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bridal"
+                    data-tag="BRIDAL SET"
+                    data-desc="A majestic antique temple gold bridal haram sculpted with divine lotus medallions, rubies, and emerald drops."
+                    data-material="22K Heritage Temple Gold • 42g"
+                    data-best="Bridal wear, royal ceremonies"
+                    data-care="Store flat in a velvet bridal box">
+                    <div class="product-image">
+                        <img src="images/bridal-temple-haram-suite.jpg" alt="Maharani Temple Bridal Haram" loading="lazy">
+                        <span class="category-badge">Bridal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Maharani Temple Bridal Suite</h3>
+                        <p class="product-meta">22K Temple Gold • 42g Haram</p>
+                        <p class="price">₹3,28,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <article class="product-card collection-card reveal"
+                    data-category="bridal"
+                    data-tag="BRIDAL SET"
+                    data-desc="A multi-strand South Sea pearl bridal collar accented with diamond-bordered antique gold spacers and clasp."
+                    data-material="22K Gold • South Sea Pearls"
+                    data-best="Wedding receptions, royal sangeet"
+                    data-care="Wipe pearl strands gently before storing">
+                    <div class="product-image">
+                        <img src="images/bridal-pearl-collar-suite.jpg" alt="Royal Pearl Bridal Suite" loading="lazy">
+                        <span class="category-badge">Bridal</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Royal Pearl Bridal Suite</h3>
+                        <p class="product-meta">22K Gold • Bridal Pearl Collar</p>
+                        <p class="price">₹2,28,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= NEW ARRIVALS SECTION ================= -->
+    <section class="section section-alt" id="new-arrivals">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-eyebrow">FRESH FROM THE ATELIER</p>
+                <h2>New Arrivals</h2>
+                <div class="royal-divider"><span></span></div>
+                <p class="section-subtitle">Discover the latest royal sparkle from Aura Jewels</p>
+            </div>
+
+            <div class="product-grid arrivals-grid">
+
+                <!-- New Arrival 1 -->
+                <article class="product-card reveal"
+                    data-tag="NEW ARRIVAL"
+                    data-desc="Lustrous South Sea pearl drop earrings suspended from cascading diamond clusters set in 18K gold."
+                    data-material="18K Gold • South Sea Pearls &amp; Diamonds"
+                    data-best="Receptions, evening galas"
+                    data-care="Keep away from perfume">
+                    <div class="product-image">
+                        <img src="images/earrings-pearl-diamond-drop.jpg" alt="South Sea Pearl and Diamond Drops" loading="lazy">
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>South Sea Pearl Drops</h3>
+                        <p class="product-desc">Lustrous pearl earrings with sparkling 18K diamond clusters.</p>
+                        <p class="price">₹42,500</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- New Arrival 2 -->
+                <article class="product-card reveal"
+                    data-tag="NEW ARRIVAL"
+                    data-desc="An ornate 18K yellow gold cocktail ring featuring an emerald-cut Zambian emerald framed by fine diamonds."
+                    data-material="18K Gold • Natural Zambian Emerald"
+                    data-best="Festive evenings, heirloom gifts"
+                    data-care="Avoid hard knocks and chemicals">
+                    <div class="product-image">
+                        <img src="images/ring-zambian-emerald.jpg" alt="Zambian Emerald Halo Ring" loading="lazy">
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Royal Zambian Emerald Ring</h3>
+                        <p class="product-desc">Vivid Zambian emerald framed in a crisp diamond halo.</p>
+                        <p class="price">₹86,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- New Arrival 3 -->
+                <article class="product-card reveal"
+                    data-tag="NEW ARRIVAL"
+                    data-desc="An opulent royal Polki-and-pearl bridal choker set with emerald center accent, crafted for grand celebrations."
+                    data-material="22K Gold • Uncut Polki &amp; Pearls"
+                    data-best="Bridal wear, royal ceremonies"
+                    data-care="Store in a soft velvet box">
+                    <div class="product-image">
+                        <img src="images/bridal-polki-pearl-choker.jpg" alt="Nizam Polki and Pearl Choker" loading="lazy">
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Nizam Polki &amp; Pearl Choker</h3>
+                        <p class="product-desc">Hand-set uncut Polki choker finished with South Sea pearls.</p>
+                        <p class="price">₹4,25,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+                <!-- New Arrival 4 -->
+                <article class="product-card reveal"
+                    data-tag="NEW ARRIVAL"
+                    data-desc="Intricately carved 22K heritage gold bangles accented with delicate diamond-cut floral motifs."
+                    data-material="22K Hallmarked Gold • 24.8g Pair"
+                    data-best="Festive styling, bridal gifting"
+                    data-care="Store in a soft lined bangle box">
+                    <div class="product-image">
+                        <img src="images/bracelet-engraved-gold-bangles.jpg" alt="Engraved 22K Gold Bangles" loading="lazy">
+                        <span class="new-badge">NEW</span>
+                    </div>
+                    <div class="product-body">
+                        <h3>Engraved 22K Gold Bangles</h3>
+                        <p class="product-desc">Hand-carved 22K gold bangles with diamond-cut motifs.</p>
+                        <p class="price">₹1,92,000</p>
+                        <button type="button" class="btn-details view-details">View Details</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= ABOUT US & TESTIMONIALS SECTION ================= -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-eyebrow">OUR HERITAGE</p>
+                <h2>About Aura Jewels</h2>
+                <div class="royal-divider"><span></span></div>
+                <p class="section-subtitle">Discover the beauty of timeless jewellery</p>
+            </div>
+
+            <!-- Story & Mission Layout -->
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="images/hero-royal-banner.jpg" alt="Aura Jewels Royal Collection Showcase" loading="lazy">
+                </div>
+
+                <div class="about-content">
+                    <div class="story-card reveal">
+                        <span class="story-number">01</span>
+                        <h3>Our Story</h3>
+                        <p>
+                            Aura Jewels is a jewellery house created with a passion
+                            for royal elegance, heritage artistry, and timeless design.
+                            We craft exquisite pieces that add grace and distinction
+                            to every cherished occasion.
+                        </p>
+                    </div>
+
+                    <div class="story-card reveal">
+                        <span class="story-number">02</span>
+                        <h3>Our Mission</h3>
+                        <p>
+                            Our mission is to offer masterfully designed jewellery
+                            with certified purity, transparent craftsmanship, and a
+                            memorable bespoke shopping experience for every patron.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Counter Stats Strip -->
+            <div class="stats-bar reveal" id="statsSection">
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="500">0</span>+</h3>
+                    <p>Bespoke Designs</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="1000">0</span>+</h3>
+                    <p>Happy Patrons</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="15">0</span>+</h3>
+                    <p>Royal Collections</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="100">0</span>%</h3>
+                    <p>Certified Purity</p>
+                </div>
+            </div>
+
+            <!-- Why Choose Aura Jewels Cards (Minimal Luxury SVG Line Icons) -->
+            <div class="why-section">
+                <h3 class="why-heading reveal">The Aura Promise</h3>
+
+                <div class="why-grid">
+                    <div class="why-card reveal">
+                        <span class="why-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"></path>
+                                <line x1="2" y1="21" x2="22" y2="21"></line>
+                            </svg>
+                        </span>
+                        <h4>Regal &amp; Timeless Designs</h4>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <span class="why-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="6 3 18 3 22 9 12 22 2 9 6 3"></polygon>
+                                <line x1="2" y1="9" x2="22" y2="9"></line>
+                                <line x1="12" y1="3" x2="12" y2="22"></line>
+                            </svg>
+                        </span>
+                        <h4>Certified Fine Quality</h4>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <span class="why-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+                            </svg>
+                        </span>
+                        <h4>Unique Heritage Edits</h4>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <span class="why-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </span>
+                        <h4>Patron Trust &amp; Care</h4>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <span class="why-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="14" r="7"></circle>
+                                <polygon points="12 2 15 5 12 7 9 5 12 2"></polygon>
+                            </svg>
+                        </span>
+                        <h4>For Every Celebration</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patron Testimonials -->
+            <div class="testimonials-section">
+                <h3 class="why-heading reveal">Words From Our Patrons</h3>
+
+                <div class="testimonials-grid">
+                    <blockquote class="testimonial-card reveal">
+                        <p class="quote-mark">“</p>
+                        <p class="quote-text">
+                            The Jaipur Maharani Meenakari set felt like an heirloom piece straight from a royal palace. The finishing and service in Rajkot were exceptional.
+                        </p>
+                        <footer>
+                            <strong>Meera Patel</strong>
+                            <span>Bridal Collection Patron</span>
+                        </footer>
+                    </blockquote>
+
+                    <blockquote class="testimonial-card reveal">
+                        <p class="quote-mark">“</p>
+                        <p class="quote-text">
+                            Bought the Princess Halo Ring for our ceremony. The diamond brilliance, certification, and packaging exceeded every expectation.
+                        </p>
+                        <footer>
+                            <strong>Aarav Mehta</strong>
+                            <span>Engagement Ring Client</span>
+                        </footer>
+                    </blockquote>
+
+                    <blockquote class="testimonial-card reveal">
+                        <p class="quote-mark">“</p>
+                        <p class="quote-text">
+                            I wear the South Sea Pearl Drops to every wedding celebration. They are balanced, lightweight, and look effortlessly regal.
+                        </p>
+                        <footer>
+                            <strong>Kavya Shah</strong>
+                            <span>Heritage Edit Patron</span>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= CONTACT US SECTION ================= -->
+    <section class="section section-alt" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-eyebrow">PRIVATE CONSULTATION</p>
+                <h2>Contact Us</h2>
+                <div class="royal-divider"><span></span></div>
+                <p class="section-subtitle">
+                    We'd love to hear from you. Reach out to Aura Jewels for
+                    bridal appointments, custom orders, or enquiries.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Form Card -->
+                <div class="contact-card reveal">
+                    <h3>Send Us a Message</h3>
+
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="contactName">Name *</label>
+                            <input type="text" id="contactName" placeholder="Enter your full name">
+                            <span class="error-text" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" placeholder="Enter your email address">
+                            <span class="error-text" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone (Optional)</label>
+                            <input type="tel" id="contactPhone" placeholder="Enter your 10-digit mobile number">
+                            <span class="error-text" id="phoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Tell us about the jewellery piece you are looking for..."></textarea>
+                            <span class="error-text" id="messageError"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+
+                    <!-- Shown when form passes validation -->
+                    <div class="form-success" id="formSuccess">
+                        <div class="success-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <h4>Enquiry Received</h4>
+                        <p id="successText">Thank you for contacting Aura Jewels. Our stylist will connect with you shortly.</p>
+                        <button type="button" class="btn btn-outline-dark" id="sendAnotherBtn">Send Another Message</button>
+                    </div>
+                </div>
+
+                <!-- Contact Info Card -->
+                <div class="contact-info-card reveal">
+                    <h3>Visit Our Atelier</h3>
+                    <p class="info-intro">Experience our collections in person or connect with our jewellery consultants directly.</p>
+
+                    <ul class="info-list">
+                        <li>
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <div><strong>Atelier Address</strong><br>Rajkot, Gujarat, India</div>
+                        </li>
+                        <li>
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <div><strong>Phone</strong><br>+91 98765 43210</div>
+                        </li>
+                        <li>
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <div><strong>Email</strong><br>aurajewels@gmail.com</div>
+                        </li>
+                        <li>
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <div><strong>Hours</strong><br>Monday – Saturday, 10:00 AM – 7:00 PM</div>
+                        </li>
+                    </ul>
+
+                    <div class="quick-links">
+                        <a href="tel:+919876543210">Call Atelier</a>
+                        <a href="mailto:aurajewels@gmail.com">Email Us</a>
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Crest + Newsletter -->
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                            <polygon points="20,2 34,10 38,20 34,30 20,38 6,30 2,20 6,10" stroke="currentColor" stroke-width="1.4"/>
+                            <polygon points="20,8 29,20 20,32 11,20" stroke="currentColor" stroke-width="1.3"/>
+                            <circle cx="20" cy="20" r="2.3" fill="currentColor"/>
+                        </svg>
+                        <div>
+                            <h3 class="footer-logo">AURA JEWELS</h3>
+                            <span class="footer-tagline">Royal Fine Jewellery</span>
+                        </div>
+                    </div>
+                    <p>Elegant jewellery crafted to illuminate every milestone with timeless grace.</p>
+
+                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                        <input type="email" id="newsletterEmail" placeholder="Enter email for private previews">
+                        <button type="submit">Join</button>
+                    </form>
+                    <p class="newsletter-msg" id="newsletterMsg"></p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#lookbook">Royal Lookbook</a></li>
+                        <li><a href="#collection">Our Collection</a></li>
+                        <li><a href="#new-arrivals">New Arrivals</a></li>
+                        <li><a href="profile.html">My Royal Profile</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Categories -->
+                <div class="footer-col">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#collection">Bridal Heritage Sets</a></li>
+                        <li><a href="#collection">22K Gold Necklaces</a></li>
+                        <li><a href="#collection">Solitaire Diamond Rings</a></li>
+                        <li><a href="#collection">Pearl &amp; Jhumka Earrings</a></li>
+                        <li><a href="#collection">Navratna Kada &amp; Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact & Social -->
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Rajkot, Gujarat, India</li>
+                        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                        <li><a href="mailto:aurajewels@gmail.com">aurajewels@gmail.com</a></li>
+                        <li>Mon – Sat, 10:00 AM – 7:00 PM</li>
+                    </ul>
+
+                    <div class="footer-social">
+                        <a href="#contact">Instagram</a>
+                        <a href="#contact">Pinterest</a>
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="currentYear">2026</span> Aura Jewels. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= PRODUCT DETAILS MODAL ================= -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close popup">×</button>
+
+            <div class="modal-img">
+                <img id="modalImg" src="" alt="">
+            </div>
+
+            <div class="modal-info">
+                <span class="modal-tag" id="modalTag">COLLECTION</span>
+                <h2 id="modalTitle"></h2>
+                <p class="modal-price" id="modalPrice"></p>
+                <p class="modal-desc" id="modalDesc"></p>
+
+                <ul class="modal-specs">
+                    <li><strong>Material</strong> <span id="modalMaterial"></span></li>
+                    <li><strong>Best For</strong> <span id="modalBestFor"></span></li>
+                    <li><strong>Care</strong> <span id="modalCare"></span></li>
+                </ul>
+
+                <div class="modal-actions">
+                    <a href="#contact" class="btn btn-primary" id="modalEnquire">Enquire Now</a>
+                    <button type="button" class="btn btn-outline-dark" id="saveWishlistBtn">Save to Profile</button>
+                </div>
+                <p class="wishlist-feedback" id="wishlistFeedback"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= SCROLL TO TOP BUTTON ================= -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+
+    <!-- External JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
+```

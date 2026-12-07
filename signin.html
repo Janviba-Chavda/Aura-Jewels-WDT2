@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Aura Jewels</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="signin.css">
+</head>
+<body>
+
+    <header class="auth-navbar">
+        <a href="index.html" class="auth-logo">
+            <span class="logo-symbol">✦</span>
+            <span>AURA <small>ROYAL JEWELS</small></span>
+        </a>
+        <a href="index.html" class="back-link">Back to Home</a>
+    </header>
+
+    <main class="auth-wrapper">
+        <section class="auth-image">
+            <div class="image-content">
+                <p>THE ART OF ROYAL ELEGANCE</p>
+                <h1>Every Jewel<br>Tells a Story.</h1>
+                <span>Welcome to the world of Aura Jewels.</span>
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-card">
+                <span class="form-eyebrow">WELCOME BACK</span>
+                <h2>Sign In</h2>
+                <p class="form-description">Enter your details to access your royal profile.</p>
+
+                <form id="signinForm">
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <p class="form-message" id="formMessage"></p>
+
+                    <button type="submit" class="auth-button">Sign In</button>
+                </form>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <a href="createaccount.html">Create Account</a>
+                </p>
+
+                <div class="auth-divider"><span>✦</span></div>
+                <p class="auth-footer">AURA JEWELS · ROYAL FINE JEWELLERY</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="signin.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Aura Jewels</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="createaccount.css">
+</head>
+
+<body>
+
+    <header class="auth-navbar">
+
+        <a href="index.html" class="auth-logo">
+            <span class="logo-symbol">✦</span>
+
+            <span>
+                AURA
+                <small>ROYAL JEWELS</small>
+            </span>
+        </a>
+
+        <a href="index.html" class="back-link">
+            Back to Home
+        </a>
+
+    </header>
+
+
+    <main class="auth-wrapper">
+
+        <!-- Image Section -->
+
+        <section class="auth-image">
+
+            <div class="image-content">
+
+                <p>THE ART OF ROYAL ELEGANCE</p>
+
+                <h1>Elegance<br>Begins With You.</h1>
+
+                <span>
+                    Discover timeless beauty with Aura Jewels.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Create Account Section -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-card">
+
+                <span class="form-eyebrow">
+                    JOIN OUR WORLD
+                </span>
+
+                <h2>Create Account</h2>
+
+                <p class="form-description">
+                    Create your royal account and explore our collection.
+                </p>
+
+
+                <form id="createAccountForm">
+
+                    <div class="field">
+
+                        <label for="name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="6"
+                            required
+                        >
+
+                    </div>
+
+
+                    <p id="formMessage" class="form-message"></p>
+
+
+                    <button type="submit" class="auth-button">
+                        CREATE ACCOUNT
+                    </button>
+
+                </form>
+
+
+                <p class="switch-text">
+                    Already have an account?
+
+                    <a href="signin.html">
+                        Sign In
+                    </a>
+                </p>
+
+
+                <div class="auth-divider">
+                    <span>✦</span>
+                </div>
+
+
+                <p class="auth-footer">
+                    AURA JEWELS · ROYAL FINE JEWELLERY
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="createaccount.js"></script>
+
+</body>
+</html>

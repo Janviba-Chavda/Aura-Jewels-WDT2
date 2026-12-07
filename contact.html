@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Aura Jewels</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+    <!-- ================= NAVIGATION (new) ================= -->
+    <header class="navbar" id="navbar">
+
+        <a class="logo" href="index.html">✦Aura Jewels</a>
+
+        <!-- 3-line button, only visible on phones -->
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="menu" id="menu">
+
+            <ul class="menu-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="collection.html">Collection</a></li>
+                <li><a href="newarrival.html">New Arrivals</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="contact.html" class="active">Contact us</a></li>
+            </ul>
+
+            <div class="menu-buttons">
+                <a class="btn-small" href="login.html">Sign In</a>
+                <a class="btn-small outline" href="index.html">Sign out</a>
+            </div>
+
+        </nav>
+
+        <!-- DARK / LIGHT MODE BUTTON (new) -->
+        <button class="theme-btn" id="themeBtn" aria-label="Switch between dark and light mode">🌙 Dark</button>
+
+    </header>
+
+
+
+    <!-- ================= TOP BOX ================= -->
+    <section class="contact-hero">
+
+        <div class="hero-text">
+
+            <p class="hero-small">✦ Say Hello ✦</p>
+
+            <h1>Contact Us</h1>
+
+            <div class="gold-line"></div>
+
+            <p class="subtitle">
+                We'd love to hear from you. Get in touch with Aura Jewels
+                for any questions or assistance.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FORM + INFO ================= -->
+    <section class="contact" id="contact-form">
+
+        <div class="contact-grid">
+
+            <!-- ----- message form ----- -->
+            <div class="contact-box reveal">
+
+                <h2>Send Us a Message</h2>
+
+                <form id="contactForm" novalidate>
+
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                    <span class="error-msg" id="nameError"></span>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                    <span class="error-msg" id="emailError"></span>
+
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                    <span class="error-msg" id="phoneError"></span>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" maxlength="300" placeholder="Enter your message"></textarea>
+                    <span class="char-count" id="charCount">0 / 300</span>
+                    <span class="error-msg" id="messageError"></span>
+
+                    <button type="submit">Send Message</button>
+
+                </form>
+
+                <!-- shown after the message is sent -->
+                <div class="form-success" id="formSuccess">
+                    <div class="tick">✓</div>
+                    <h3>Thank you!</h3>
+                    <p>Your message has been sent. We will get back to you soon.</p>
+                    <button type="button" id="sendAnother">Send another message</button>
+                </div>
+
+            </div>
+
+
+            <!-- ----- contact details ----- -->
+            <div class="contact-info reveal">
+
+                <h2>Get In Touch</h2>
+
+                <p class="open-badge" id="openBadge"></p>
+
+                <p>📍 Rajkot, Gujarat, India</p>
+
+                <p>📞 +91 98765 43210</p>
+
+                <p>✉️ aurajewels@gmail.com</p>
+
+                <p>🕒 Monday - Saturday</p>
+
+                <p>10:00 AM - 7:00 PM</p>
+
+                <div class="quick-buttons">
+                    <a href="tel:+919876543210">📞 Call Now</a>
+                    <a href="https://wa.me/919876543210" target="_blank" rel="noopener">💬 WhatsApp</a>
+                    <a href="mailto:aurajewels@gmail.com">✉️ Email Us</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rajkot,Gujarat,India" target="_blank" rel="noopener">🧭 Directions</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+                <h3 class="footer-logo">✦Aura Jewels</h3>
+                <p>Elegant jewellery designed to make every moment special.</p>
+
+                <form class="news-form" id="newsForm">
+                    <input type="text" id="newsEmail" placeholder="Your email for offers">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="collection.html">Our Collection</a></li>
+                    <li><a href="newarrival.html">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>📍 Rajkot, Gujarat, India</li>
+                    <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+                    <li><a href="mailto:aurajewels@gmail.com">✉️ aurajewels@gmail.com</a></li>
+                    <li>🕒 Mon - Sat, 10:00 AM - 7:00 PM</li>
+                </ul>
+
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Pinterest</a>
+                    <a href="https://wa.me/919876543210">WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year">2026</span> Aura Jewels. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="contact.js"></script>
+</body>
+</html>

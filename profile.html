@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Royal Profile | Aura Jewels</title>
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Shared CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= PRELOADER ================= -->
+    <div class="preloader" id="preloader">
+        <div class="loader-box">
+            <svg class="loader-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <polygon points="20,2 34,10 38,20 34,30 20,38 6,30 2,20 6,10" stroke="currentColor" stroke-width="1.3"/>
+                <polygon points="20,8 29,20 20,32 11,20" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+            </svg>
+            <div class="loader-ring"></div>
+            <p class="loader-text">AURA JEWELS</p>
+        </div>
+    </div>
+
+
+    <!-- ================= STICKY NAVBAR (SAME AS HOME) ================= -->
+    <header class="navbar" id="navbar">
+        <a href="index.html#home" class="logo">
+            <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <polygon points="20,2 34,10 38,20 34,30 20,38 6,30 2,20 6,10" stroke="currentColor" stroke-width="1.4"/>
+                <polygon points="20,8 29,20 20,32 11,20" stroke="currentColor" stroke-width="1.3"/>
+                <circle cx="20" cy="20" r="2.3" fill="currentColor"/>
+            </svg>
+            <span class="brand-text">
+                <span class="brand-name">AURA</span>
+                <span class="brand-sub">ROYAL JEWELS</span>
+            </span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+            <ul class="nav-links">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#lookbook" class="nav-link">Lookbook</a></li>
+                <li><a href="index.html#collection" class="nav-link">Collection</a></li>
+                <li><a href="index.html#new-arrivals" class="nav-link">New Arrivals</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="profile.html" class="icon-action-btn" aria-label="My Royal Profile" title="My Royal Profile">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" title="Toggle Light / Dark Mode">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- ================= PROFILE HERO HEADER ================= -->
+    <section class="profile-hero">
+        <div class="profile-hero-card">
+            <p class="hero-eyebrow">ROYAL PATRON ACCOUNT</p>
+            <h1>Welcome Back, <em id="profileGreetingName">Janvi Chavda</em></h1>
+            <p class="hero-description">
+                Manage your personal patron details, view your saved Aura Jewels pieces,
+                and review your private atelier appointments.
+            </p>
+            <div class="hero-buttons">
+                <a href="index.html#collection" class="btn btn-primary">Explore Collection</a>
+                <a href="index.html#contact" class="btn btn-outline">Book Atelier Visit</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= PROFILE DASHBOARD ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="profile-grid">
+
+                <!-- Left Column: Patron Details & Edit Form -->
+                <div class="profile-card reveal">
+                    <div class="profile-identity">
+                        <div class="profile-avatar" id="profileAvatar">JC</div>
+                        <div>
+                            <span class="profile-tier">AURA PRIVILEGE MEMBER</span>
+                            <h2 id="displayFullName">Janvi Chavda</h2>
+                            <p class="profile-location" id="displayCityTop">Rajkot, Gujarat, India</p>
+                        </div>
+                    </div>
+
+                    <!-- View Mode Details -->
+                    <div class="profile-info-view" id="profileInfoView">
+                        <ul class="profile-details-list">
+                            <li><strong>Full Name</strong> <span id="viewName">Janvi Chavda</span></li>
+                            <li><strong>Email</strong> <span id="viewEmail">janvi@example.com</span></li>
+                            <li><strong>Phone</strong> <span id="viewPhone">+91 98765 43210</span></li>
+                            <li><strong>City</strong> <span id="viewCity">Rajkot, Gujarat, India</span></li>
+                            <li><strong>Preference</strong> <span id="viewPref">22K Heritage Gold &amp; Polki</span></li>
+                        </ul>
+
+                        <div class="profile-btn-row">
+                            <button type="button" class="btn btn-primary" id="editProfileBtn">Edit Profile</button>
+                            <a href="index.html" class="btn btn-outline-dark">Back to Home</a>
+                        </div>
+                    </div>
+
+                    <!-- Edit Mode Form (hidden until Edit Profile is clicked) -->
+                    <form class="profile-edit-form hidden" id="editProfileForm" novalidate>
+                        <div class="form-group">
+                            <label for="editName">Full Name</label>
+                            <input type="text" id="editName" value="Janvi Chavda">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editEmail">Email Address</label>
+                            <input type="email" id="editEmail" value="janvi@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPhone">Phone Number</label>
+                            <input type="tel" id="editPhone" value="+91 98765 43210">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editCity">City</label>
+                            <input type="text" id="editCity" value="Rajkot, Gujarat, India">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPref">Preferred Style</label>
+                            <input type="text" id="editPref" value="22K Heritage Gold &amp; Polki">
+                        </div>
+
+                        <p class="error-text" id="profileFormError"></p>
+
+                        <div class="profile-btn-row">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" class="btn btn-outline-dark" id="cancelEditBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Column: Saved Jewellery & Appointments -->
+                <div class="profile-side">
+                    <!-- Saved Jewellery Wishlist Card -->
+                    <div class="profile-card reveal">
+                        <div class="card-top-row">
+                            <div>
+                                <p class="section-eyebrow">SAVED COLLECTION</p>
+                                <h3>My Jewellery Wishlist</h3>
+                            </div>
+                            <a href="index.html#collection" class="text-link">Add More →</a>
+                        </div>
+
+                        <div class="wishlist-list" id="wishlistContainer"></div>
+                    </div>
+
+                    <!-- Recent Atelier Activity -->
+                    <div class="profile-card reveal">
+                        <p class="section-eyebrow">ATELIER HISTORY</p>
+                        <h3>Orders &amp; Appointments</h3>
+
+                        <ul class="order-list">
+                            <li class="order-item">
+                                <div>
+                                    <strong>Order #AJ-2026-104</strong>
+                                    <p>South Sea Pearl Drops • 18K Gold</p>
+                                </div>
+                                <span class="status-pill">Delivered</span>
+                            </li>
+                            <li class="order-item">
+                                <div>
+                                    <strong>Private Bridal Styling</strong>
+                                    <p>Rajkot Atelier • Saturday, 4:00 PM</p>
+                                </div>
+                                <span class="status-pill gold">Confirmed</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER (SAME AS HOME) ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                            <polygon points="20,2 34,10 38,20 34,30 20,38 6,30 2,20 6,10" stroke="currentColor" stroke-width="1.4"/>
+                            <polygon points="20,8 29,20 20,32 11,20" stroke="currentColor" stroke-width="1.3"/>
+                            <circle cx="20" cy="20" r="2.3" fill="currentColor"/>
+                        </svg>
+                        <div>
+                            <h3 class="footer-logo">AURA JEWELS</h3>
+                            <span class="footer-tagline">Royal Fine Jewellery</span>
+                        </div>
+                    </div>
+                    <p>Elegant jewellery crafted to illuminate every milestone with timeless grace.</p>
+
+                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                        <input type="email" id="newsletterEmail" placeholder="Enter email for private previews">
+                        <button type="submit">Join</button>
+                    </form>
+                    <p class="newsletter-msg" id="newsletterMsg"></p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#lookbook">Royal Lookbook</a></li>
+                        <li><a href="index.html#collection">Our Collection</a></li>
+                        <li><a href="index.html#new-arrivals">New Arrivals</a></li>
+                        <li><a href="profile.html">My Royal Profile</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="index.html#collection">Bridal Heritage Sets</a></li>
+                        <li><a href="index.html#collection">22K Gold Necklaces</a></li>
+                        <li><a href="index.html#collection">Solitaire Diamond Rings</a></li>
+                        <li><a href="index.html#collection">Pearl &amp; Jhumka Earrings</a></li>
+                        <li><a href="index.html#collection">Navratna Kada &amp; Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Rajkot, Gujarat, India</li>
+                        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                        <li><a href="mailto:aurajewels@gmail.com">aurajewels@gmail.com</a></li>
+                        <li>Mon – Sat, 10:00 AM – 7:00 PM</li>
+                    </ul>
+
+                    <div class="footer-social">
+                        <a href="index.html#contact">Instagram</a>
+                        <a href="index.html#contact">Pinterest</a>
+                        <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="currentYear">2026</span> Aura Jewels. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= SCROLL TO TOP BUTTON ================= -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+
+    <!-- Shared JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
+```

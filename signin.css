@@ -1,0 +1,276 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f7f3ed;
+    color: #30251f;
+    min-height: 100vh;
+}
+
+.auth-navbar {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #211813;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d8b77a;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.logo-symbol {
+    font-size: 30px;
+}
+
+.auth-logo small {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.back-link {
+    color: #ead9b9;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    color: #d8b77a;
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 35px;
+    gap: 30px;
+}
+
+.auth-image {
+    min-height: 580px;
+    border-radius: 8px;
+    background:
+        linear-gradient(rgba(25, 16, 12, .45), rgba(25, 16, 12, .65)),
+        url("images/hero-royal-banner.jpg") center/cover;
+    display: flex;
+    align-items: end;
+    padding: 55px;
+    color: white;
+}
+
+.image-content p,
+.form-eyebrow {
+    color: #b8955b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.image-content h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 4vw, 55px);
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.image-content span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+}
+
+.auth-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 35px;
+    background: #fffdf9;
+    border: 1px solid #e6dccb;
+    box-shadow: 0 15px 45px rgba(50, 35, 20, .07);
+}
+
+.auth-card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.form-description {
+    color: #81766a;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.field {
+    margin-bottom: 22px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ded4c5;
+    background: #fff;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.field input:focus {
+    border-color: #b8955b;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #302018;
+    color: #f5dfb5;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.auth-button:hover {
+    background: #a27b43;
+    color: white;
+}
+
+.form-message {
+    min-height: 20px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: #a13b32;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+    color: #81766a;
+}
+
+.switch-text a {
+    color: #9a713c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-divider {
+    text-align: center;
+    color: #b8955b;
+    margin: 28px 0 18px;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #9a8d7c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.signout-card {
+    max-width: 520px;
+    margin: 80px auto;
+    padding: 55px 35px;
+    text-align: center;
+    background: #fffdf9;
+    border: 1px solid #e6dccb;
+    box-shadow: 0 15px 45px rgba(50, 35, 20, .07);
+}
+
+.signout-symbol {
+    color: #b8955b;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.signout-card h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.signout-card p {
+    color: #81766a;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.signout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.signout-actions a,
+.signout-actions button {
+    padding: 13px 20px;
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.confirm-signout {
+    background: #302018;
+    color: #f5dfb5;
+    border: 1px solid #302018;
+}
+
+.cancel-signout {
+    color: #302018;
+    background: transparent;
+    border: 1px solid #b8955b;
+}
+
+@media (max-width: 800px) {
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .auth-image {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .auth-form-section {
+        padding: 10px 0 25px;
+    }
+
+    .auth-card {
+        padding: 35px 22px;
+    }
+}

@@ -1,0 +1,820 @@
+/* ==========================================================
+   contact.css  -  Contact Us page (Aura Jewels)
+   Same theme as the home, collection and about pages.
+   Has LIGHT and DARK mode.
+
+   1. Colours   2. Basics   3. Navigation (centered)
+   4. Top box   5. Form and details
+   6. Footer    7. Animation helpers
+   ========================================================== */
+
+
+/* ==========================================================
+   1. COLOURS
+   Light mode colours are here. Dark mode changes them
+   in the "body.dark" block just below.
+   ========================================================== */
+
+:root {
+    --photo: url("https://images.unsplash.com/photo-1722410180644-ff76ef805092?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90bW9tby1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    --photo-cover: linear-gradient(transparent, transparent);   /* no cover in light mode */
+
+    --block: #ffffff;               /* white blocks */
+    --card: #fffdf9;                /* cards inside the blocks */
+    --card-line: #eadfcd;
+    --heading: #4a2c2a;
+    --subheading: #a2390c;
+    --text: #666666;
+    --soft-shadow: rgba(74, 44, 42, 0.14);
+
+    --gold: #d3971e;
+    --brown: #6d5207;
+    --grey-button: #b7a0a0;
+
+    --hero-card: rgba(255, 255, 255, 0.92);
+    --stats-bg: #6d5207;
+    --stats-number: #f2d58b;
+    --number-faded: #f0e3cc;
+}
+
+body.dark {
+    --photo-cover: linear-gradient(rgba(10, 6, 2, 0.72), rgba(10, 6, 2, 0.72));
+
+    --block: #1e1610;
+    --card: #2b2018;
+    --card-line: #4a3a28;
+    --heading: #f2d58b;
+    --subheading: #e8b84a;
+    --text: #d8ccbb;
+    --soft-shadow: rgba(0, 0, 0, 0.5);
+
+    --hero-card: rgba(30, 22, 16, 0.92);
+    --stats-bg: #3a2a10;
+    --number-faded: #4a3a28;
+}
+
+
+/* ==========================================================
+   2. BASICS
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+
+    background-color: #2a1d12;
+    background-image: var(--photo-cover), var(--photo);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* fixed backgrounds are jerky on phones */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.gold-line {
+    width: 80px;
+    height: 3px;
+    margin: 18px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+
+/* ==========================================================
+   3. NAVIGATION  (menu is in the CENTER of the page)
+   Logo on the left, menu in the middle, mode button on the right
+   ========================================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px clamp(15px, 3vw, 40px);
+
+    transition: 0.4s;
+}
+
+/* JavaScript adds this class after you scroll down */
+.navbar.scrolled {
+    padding: 10px clamp(15px, 3vw, 40px);
+    background-color: rgba(30, 20, 10, 0.92);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.logo {
+    grid-column: 1;
+    justify-self: start;
+    color: var(--gold);
+    font-size: clamp(22px, 2.4vw, 32px);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu {
+    grid-column: 2;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 40px);
+}
+
+.menu-links {
+    display: flex;
+    list-style: none;
+    gap: clamp(14px, 2.2vw, 32px);
+}
+
+.menu-links a {
+    position: relative;
+    padding: 6px 0;
+    color: #f1eaea;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* gold line grows under the link */
+.menu-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: 0.3s;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+    color: var(--gold);
+}
+
+.menu-links a:hover::after,
+.menu-links a.active::after {
+    width: 100%;
+}
+
+.menu-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* same grey buttons as your other pages */
+.btn-small {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background-color: var(--grey-button);
+    color: #222;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-small:hover {
+    background-color: var(--gold);
+    transform: scale(1.06);
+}
+
+/* DARK / LIGHT MODE BUTTON */
+.theme-btn {
+    grid-column: 3;
+    justify-self: end;
+
+    padding: 9px 16px;
+    border: 1.5px solid var(--gold);
+    border-radius: 25px;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #f5e6c4;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    background-color: var(--gold);
+    color: #2a1d12;
+}
+
+/* 3-line button (phones only) */
+.menu-btn {
+    display: none;
+    padding: 8px 10px;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background-color: var(--gold);
+    transition: 0.3s;
+}
+
+.menu-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background-color: rgba(30, 20, 10, 0.92);
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+
+    .theme-btn {
+        order: 2;
+    }
+
+    .menu-btn {
+        display: block;
+        order: 3;
+    }
+
+    /* menu becomes a panel that slides down, centered */
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 20px;
+
+        background-color: rgba(30, 20, 10, 0.97);
+        transition: 0.4s;
+    }
+
+    .menu.open {
+        max-height: 520px;
+        padding: 25px 20px 30px;
+    }
+
+    .menu-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .menu-links a {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================================
+   4. TOP BOX  (white card on the photo, like the home page)
+   ========================================================== */
+
+.contact-hero {
+    min-height: 70vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 70px;
+}
+
+.hero-text {
+    width: 100%;
+    max-width: 650px;
+    padding: clamp(25px, 5vw, 50px);
+
+    text-align: center;
+    background-color: var(--hero-card);
+    border-radius: 15px;
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.35);
+
+    transition: background-color 0.4s;
+}
+
+.hero-small {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.contact-hero h1 {
+    color: var(--heading);
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: var(--subheading);
+    font-size: clamp(16px, 2.6vw, 20px);
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   5. FORM AND DETAILS
+   ========================================================== */
+
+/* extra colours for the form (light mode, then dark mode) */
+:root {
+    --input-bg: #ffffff;
+    --input-line: #d9c9ad;
+    --error: #bc2f2f;
+}
+
+body.dark {
+    --input-bg: #1a120b;
+    --input-line: #5a4730;
+    --error: #ff8a80;
+}
+
+.contact {
+    margin-bottom: 60px;
+    padding: clamp(40px, 7vw, 80px) clamp(15px, 4vw, 40px);
+    background-color: var(--block);
+    transition: background-color 0.4s;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ----- the form card ----- */
+
+.contact-box {
+    position: relative;
+    padding: clamp(22px, 4vw, 35px);
+    border: 1px solid var(--card-line);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    background-color: var(--card);
+    box-shadow: 0px 5px 15px var(--soft-shadow);
+}
+
+.contact-box h2 {
+    color: var(--heading);
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.contact-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.contact-box label {
+    margin-top: 8px;
+    color: var(--heading);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--input-line);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text);
+    font-size: 16px;           /* 16px stops iPhones zooming in */
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0px 0px 0px 3px rgba(211, 151, 30, 0.25);
+}
+
+.contact-box input.invalid,
+.contact-box textarea.invalid {
+    border-color: var(--error);
+}
+
+.contact-box textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.char-count {
+    align-self: flex-end;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.error-msg {
+    min-height: 16px;
+    color: var(--error);
+    font-size: 13px;
+}
+
+/* same brown button as the other pages */
+.contact-box form button {
+    margin-top: 12px;
+    padding: 13px;
+    border: 2px solid rgb(94, 89, 89);
+    border-radius: 20px;
+    background-color: #554315;
+    color: #f2f0ea;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-box form button:hover {
+    background-color: var(--gold);
+    color: #2a1d12;
+    transform: scale(1.02);
+}
+
+/* ----- message after sending ----- */
+
+.form-success {
+    display: none;
+    padding: 30px 10px;
+    text-align: center;
+}
+
+.contact-box.sent form,
+.contact-box.sent > h2 {
+    display: none;
+}
+
+.contact-box.sent .form-success {
+    display: block;
+    animation: pop 0.6s;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.tick {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8b84a, #b8801a);
+    color: #2a1d12;
+    font-size: 42px;
+    line-height: 80px;
+}
+
+.form-success h3 {
+    color: var(--heading);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.form-success p {
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.form-success button {
+    padding: 12px 24px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--heading);
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-success button:hover {
+    background-color: var(--gold);
+    color: #2a1d12;
+}
+
+/* ----- the brown details card ----- */
+
+.contact-info {
+    padding: clamp(22px, 4vw, 35px);
+    border-radius: 12px;
+    background-color: var(--stats-bg);
+    color: white;
+    text-align: left;
+    transition: background-color 0.4s;
+}
+
+.contact-info h2 {
+    color: #f2d58b;
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* "open now" / "closed now" label (JavaScript fills it) */
+.open-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.open-badge.open {
+    background-color: rgba(76, 175, 80, 0.25);
+    color: #a5f0b0;
+}
+
+.open-badge.closed {
+    background-color: rgba(244, 67, 54, 0.25);
+    color: #ffb3ad;
+}
+
+.quick-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.quick-buttons a {
+    padding: 11px 8px;
+    border: 1px solid #f2d58b;
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.quick-buttons a:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #2a1d12;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .quick-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================
+   6. FOOTER  (same as the other pages)
+   ========================================================== */
+
+.footer {
+    padding: 50px clamp(15px, 4vw, 40px) 0;
+    border-top: 3px solid var(--gold);
+    background: linear-gradient(180deg, #2a1d12, #1a110a);
+    color: #e9dfd0;
+    font-size: 14px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.footer h4 {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.footer p {
+    line-height: 1.6;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.footer a {
+    color: #e9dfd0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: var(--gold);
+}
+
+.footer-col ul a:hover {
+    padding-left: 6px;
+}
+
+.news-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #7a6a55;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 16px;
+}
+
+.news-form input.invalid {
+    border-color: #bc2f2f;
+}
+
+.news-form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--gold);
+    color: #2a1d12;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.news-form button:hover {
+    background-color: #f1c862;
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.footer-social a {
+    padding: 6px 12px;
+    border: 1px solid #7a6a55;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.footer-social a:hover {
+    border-color: var(--gold);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-col {
+        min-width: 0;
+    }
+}
+
+
+/* ==========================================================
+   7. ANIMATION HELPERS
+   Items with class "reveal" fade in when you scroll to them
+   (only hidden when JavaScript is working)
+   ========================================================== */
+
+.js-on .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.js-on .reveal.show {
+    opacity: 1;
+    transform: none;
+}
+
+/* people who turned off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js-on .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

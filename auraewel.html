@@ -1,0 +1,412 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aura Jewelers</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #2c1b18;
+            color: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(
+                rgba(0,0,0,0.45),
+                rgba(0,0,0,0.45)
+            ),
+            url("https://images.unsplash.com/photo-1515562141207-7a88fb7ce338")
+            center/cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: #d4af37;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #b8941f;
+        }
+
+        /* Section */
+        section {
+            padding: 60px 8%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 40px;
+            color: #2c1b18;
+        }
+
+        /* Collections */
+        .collections {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .collection {
+            background-color: white;
+            width: 250px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .collection h3 {
+            margin: 15px 0;
+            color: #8a6914;
+        }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 15px 0 8px;
+        }
+
+        .price {
+            color: #b8860b;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* About */
+        .about {
+            background-color: #f2e7dc;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* Contact */
+        .contact {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .contact textarea {
+            height: 120px;
+        }
+
+        .contact button {
+            background-color: #2c1b18;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .contact button:hover {
+            background-color: #d4af37;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c1b18;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">AURA JEWELERS</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- Home -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Elegance in Every Detail</h1>
+
+            <p>Beautiful Jewelry for Beautiful Moments</p>
+
+            <a href="#products" class="btn">
+                Explore Collection
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Collections -->
+    <section id="collections">
+
+        <h2 class="title">Our Collections</h2>
+
+        <div class="collections">
+
+            <div class="collection">
+                <h1>💍</h1>
+                <h3>Rings</h3>
+                <p>Elegant rings for every occasion.</p>
+            </div>
+
+            <div class="collection">
+                <h1>📿</h1>
+                <h3>Necklaces</h3>
+                <p>Beautiful necklaces with unique designs.</p>
+            </div>
+
+            <div class="collection">
+                <h1>✨</h1>
+                <h3>Earrings</h3>
+                <p>Stylish earrings to complete your look.</p>
+            </div>
+
+            <div class="collection">
+                <h1>⌚</h1>
+                <h3>Bracelets</h3>
+                <p>Premium bracelets with elegant designs.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Products -->
+    <section id="products">
+
+        <h2 class="title">Featured Products</h2>
+
+        <div class="products">
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e">
+
+                <h3>Diamond Ring</h3>
+
+                <p class="price">₹25,000</p>
+
+                <br>
+
+                <a href="#" class="btn">View Product</a>
+
+            </div>
+
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f">
+
+                <h3>Gold Necklace</h3>
+
+                <p class="price">₹45,000</p>
+
+                <br>
+
+                <a href="#" class="btn">View Product</a>
+
+            </div>
+
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908">
+
+                <h3>Elegant Earrings</h3>
+
+                <p class="price">₹15,000</p>
+
+                <br>
+
+                <a href="#" class="btn">View Product</a>
+
+            </div>
+
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d">
+
+                <h3>Gold Bracelet</h3>
+
+                <p class="price">₹20,000</p>
+
+                <br>
+
+                <a href="#" class="btn">View Product</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2 class="title">About Aura Jewelers</h2>
+
+        <p>
+            Welcome to Aura Jewelers, where elegance meets craftsmanship.
+            We create beautiful jewelry with timeless designs.
+            Our collection includes rings, necklaces, earrings and bracelets.
+            Every piece is designed to make your special moments more memorable.
+        </p>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section id="contact">
+
+        <h2 class="title">Contact Us</h2>
+
+        <div class="contact">
+
+            <form>
+
+                <input type="text"
+                       placeholder="Enter Your Name"
+                       required>
+
+                <input type="email"
+                       placeholder="Enter Your Email"
+                       required>
+
+                <input type="tel"
+                       placeholder="Enter Your Phone Number">
+
+                <textarea
+                    placeholder="Enter Your Message">
+                </textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Aura Jewelers. All Rights Reserved.
+        </p>
+
+        <p>
+            Email: info@aurajewelers.com
+        </p>
+
+    </footer>
+
+</body>
+</html>

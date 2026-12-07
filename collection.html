@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="collection.css">
+</head>
+<body>
+    <section class="navigation">
+    <div class="nav-links">
+            <nav>
+                <ul id="navlink">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="newarrival.html">New Arrivals</a></li>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+
+                    <a href="login.html">
+                       <button id="login">Sign In</button>
+                        <button id="login">Sign out</button>
+                    </a>
+                </ul>
+            </nav>
+        </div>
+    </section>
+    <section class="collection">
+        <h1><center>Our collection</center></h1>
+        <p><center>----------------------</center></p>
+        <p id="heading">Find Your Perfect Shines</p>
+
+        <!-- SEARCH BAR (new) - stays at the top while you scroll -->
+        <div class="search-box" id="searchBox">
+
+            <form class="search-form" id="searchForm">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search jewellery... (press / to type)" autocomplete="off">
+                <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="search-chips">
+                <button type="button" class="chip" data-word="ring">Rings</button>
+                <button type="button" class="chip" data-word="necklace">Necklaces</button>
+                <button type="button" class="chip" data-word="earring">Earrings</button>
+                <button type="button" class="chip" data-word="bracelet">Bracelets</button>
+                <button type="button" class="chip" data-word="bangle">Bangles</button>
+                <button type="button" class="chip" data-word="pendant">Pendants</button>
+                <button type="button" class="chip" data-word="pearl">Pearl</button>
+                <button type="button" class="chip" data-word="gold">Gold</button>
+            </div>
+
+            <p class="search-info" id="searchInfo"></p>
+
+        </div>
+
+        <!-- PRODUCT SLIDER (new): products in one horizontal row, arrows in the middle -->
+        <div class="slider">
+
+            <button class="slide-btn prev" id="slidePrev" aria-label="Previous products">‹</button>
+            <button class="slide-btn next" id="slideNext" aria-label="Next products">›</button>
+
+        <div class="collection-grid">
+            <div class="productcard">
+                <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" height="400px" width="400px">
+                <h3>Elegant ring</h3>
+                <p>Only ₹2,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+              <div class="productcard">
+                <img src="https://images.unsplash.com/photo-1721103418312-b0057a8c31c2?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" height="400px" width="400px">
+                <h3>Golden necklace</h3>
+                <p>Only ₹7,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+              <div class="productcard">
+                <img src="https://images.unsplash.com/photo-1714733831162-0a6e849141be?q=80&w=835&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" height="400px" width="400px">
+                <h3>Diamond Earrings</h3>
+                <p>Only ₹3,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://i.pinimg.com/originals/83/35/8e/83358eb2191c8921f5fa32e2a57878af.jpg" alt="" height="400px" width="400px">
+                <h3><h3>Diamond Bracelet</h3></h3>
+                <p>Only ₹1,499</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://psjewellery.in/cdn/shop/files/download_4ee65bcf-b964-4461-ac89-706ab875362c.jpg?v=1725970020&width=600" alt="" height="400px" width="400px">
+                <h3>Silver Bangles</h3>
+                <p>Only ₹2,899</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://static.wixstatic.com/media/b69f5d_b9f6e8c2bac64eb49856f2b4f1cf7c79~mv2.jpg/v1/fill/w_980,h_980,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b69f5d_b9f6e8c2bac64eb49856f2b4f1cf7c79~mv2.jpg" alt="" height="400px" width="400px">
+                <h3>Wedding Necklace</h3>
+                <p>Only ₹1,09,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://www.giva.co/cdn/shop/files/GDLPD0184_5.jpg?v=1721899879" alt="" height="400px" width="400px">
+                <h3>Pendants</h3>
+                <p>Only ₹7,899</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://www.southjewellery.com/wp-content/uploads/2023/01/diamond-choker-set-2-scaled.jpg" alt="" height="400px" width="400px">
+                <h3><h3>Diamond Jewellery Combo</h3></h3>
+                <p>Only ₹2,99,999</p>
+                <button class="view-details">View Details</button>
+             </div>
+
+              <div class="productcard">
+                <img src="https://i.etsystatic.com/21008709/c/1689/1689/0/428/il/7c2084/5830744069/il_800x800.5830744069_bz3u.jpg" alt="" height="400px" width="400px">
+                <h3>Real Pearl Jewelry Sets</h3>
+                <p>Only ₹20,899</p>
+                <button class="view-details">View Details</button>
+             </div>
+
+             <div class="productcard">
+                <img src="https://www.datocms-assets.com/25216/1735611698-meta-facet-princess-engagement.jpg?auto=format%2Ccompress&crop=focalpoint&fit=clamp&q=50&w=1200" alt="" height="400px" width="400px">
+                <h3>Diamond ring</h3>
+                <p>Only ₹6,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://3.bp.blogspot.com/-58AEqkfvZhU/UUAnelMRJxI/AAAAAAAAIWU/obyKrgAp40s/s1600/Indian+Gold+Earring+Design+for+ladies+2013+(2).jpg" alt="" height="400px" width="400px">
+                <h3>Gold Earrings</h3>
+                <p>Only ₹60,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://i.pinimg.com/originals/48/ef/7b/48ef7b3a0050cad69ddfddfd44d5536e.jpg" alt="" height="400px" width="400px">
+                <h3>Gold Bracelet</h3>
+                <p>Only ₹10,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://i.pinimg.com/originals/e4/51/0f/e4510f6565fd40f92f9926b675d2bea9.jpg" alt="" height="400px" width="400px">
+                <h3>Ankle bracelet charm infinity gold </h3>
+                <p>Only ₹49,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://thevellishop.com/cdn/shop/products/73-1_f8bb98ea-64a4-44b9-b7d8-db30dd3d3f6e.jpg?v=1672816794&width=900" alt="" height="400px" width="400px">
+                <h3>Golden Blossom Gold Plated Plain Haram </h3>
+                <p>Only ₹1,49,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+
+             <div class="productcard">
+                <img src="https://jewelemarket.com/cdn/shop/files/12962405PGR_3ba3c333-521e-4bee-a277-baf1235e345b.jpg?v=1777282902&width=1000" alt="" height="400px" width="400px">
+                <h3>Royal Meenakari Maharani Heritage Set </h3>
+                <p>Only ₹49,999</p>
+                <button class="view-details">View Details</button>
+            </div>
+         </div>
+         
+
+        </div>
+        <!-- end of slider -->
+
+    </section>
+
+    <!-- Footer (new) -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+                <h3 class="footer-logo">✦Aura Jewels</h3>
+                <p>Elegant jewellery designed to make every moment special.</p>
+
+                <form class="news-form" id="newsForm">
+                    <input type="text" id="newsEmail" placeholder="Your email for offers">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="collection.html">Our Collection</a></li>
+                    <li><a href="newarrival.html">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>📍 Rajkot, Gujarat, India</li>
+                    <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+                    <li><a href="mailto:aurajewels@gmail.com">✉️ aurajewels@gmail.com</a></li>
+                    <li>🕒 Mon - Sat, 10:00 AM - 7:00 PM</li>
+                </ul>
+
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Pinterest</a>
+                    <a href="https://wa.me/919876543210">WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year">2026</span> Aura Jewels. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- DETAILS POPUP (new) -->
+    <div class="modal" id="detailsModal">
+
+        <div class="modal-box">
+
+            <button class="modal-close" id="modalClose">×</button>
+
+            <div class="modal-img">
+                <img id="modalImg" src="" alt="">
+            </div>
+
+            <div class="modal-info">
+                <span class="modal-tag" id="modalTag"></span>
+                <h2 id="modalTitle"></h2>
+                <p class="modal-price" id="modalPrice"></p>
+                <p class="modal-desc" id="modalDesc"></p>
+
+                <ul class="modal-specs">
+                    <li><strong>Material</strong> <span id="modalMaterial"></span></li>
+                    <li><strong>Best for</strong> <span id="modalBestFor"></span></li>
+                    <li><strong>Care</strong> <span id="modalCare"></span></li>
+                </ul>
+
+                <div class="modal-actions">
+                    <a class="modal-btn" id="modalEnquire" href="contact.html">Enquire Now</a>
+                    <button class="modal-btn alt" id="modalContinue">Continue Shopping</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="collection.js"></script>
+  </body> 
+</html>

@@ -1,0 +1,1056 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    background-image: url("https://images.unsplash.com/photo-1722410180644-ff76ef805092?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90bW9tby1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.nav-logo {
+    font-size: clamp(24px, 3vw, 35px);
+    color: #d3971e;
+}
+
+#logo {
+    margin-left: 15px;
+}
+
+
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+
+.navigation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    gap: 100px;
+     
+}
+
+#navlink {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(10px, 3vw, 35px);
+
+    list-style: none;
+
+    margin-left: auto;
+    padding: 10px;
+
+    flex-wrap: wrap;
+}
+
+#navlink li a {
+    text-decoration: none;
+
+    color: #f1eaea;
+
+    font-size: clamp(13px, 1.5vw, 16px);
+
+    font-family: Arial, sans-serif;
+
+    transition: 0.3s;
+}
+
+#navlink li a:hover {
+    color: #d3971e;
+    zoom: 1.1;
+}
+
+
+/* ========================= */
+/* LOGIN */
+/* ========================= */
+
+#login {
+    padding: 10px 22px;
+
+    border-radius: 10px;
+
+    background-color: #b7a0a0;
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+}
+
+#login:hover {
+    zoom: 1.1;
+}
+
+
+/* ================================================= */
+/* COLLECTION PAGE                                   */
+/* white section, products in ONE horizontal row     */
+/* ================================================= */
+
+.collection {
+    width: 100%;
+    margin-top: 90px;             /* space for the menu on top of the photo */
+    margin-bottom: 60px;
+    padding: 60px clamp(15px, 4vw, 40px) 70px;
+
+    text-align: center;
+    background-color: white;
+}
+
+.collection h1 {
+    color: #4a2c2a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: clamp(28px, 5vw, 38px);
+    margin-bottom: 10px;
+}
+
+#heading {
+    color: #a2390c;
+    font-size: clamp(16px, 3vw, 22px);
+    margin: 20px 0 30px;
+}
+
+
+/* ----- menu in the middle of the page ----- */
+
+.navigation {
+    justify-content: center;
+    gap: 0;
+}
+
+#navlink {
+    margin: 0 auto;
+    justify-content: center;
+}
+
+
+/* ----- slider: row of products with arrows in the middle ----- */
+
+.slider {
+    position: relative;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+.collection-grid {
+    display: flex;                       /* cards side by side */
+    gap: 24px;
+    overflow-x: auto;                    /* scroll sideways */
+    scroll-snap-type: x mandatory;       /* cards stop neatly */
+    scroll-padding: 0 6px;               /* keeps the first card at the very start */
+    padding: 20px 6px 35px;
+    scrollbar-width: none;               /* hide scrollbar (arrows are used) */
+}
+
+.collection-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* ----- product card ----- */
+
+.productcard {
+    flex: 0 0 min(300px, 78vw);
+    scroll-snap-align: start;
+
+    padding: 15px 15px 22px;
+
+    background-color: #fffdf9;
+    border: 1px solid #eadfcd;
+    border-radius: 16px;
+    box-shadow: 0px 6px 18px rgba(74, 44, 42, 0.12);
+
+    transition: 0.4s;
+}
+
+.productcard:hover {
+    transform: translateY(-8px);
+    border-color: #d3971e;
+    box-shadow: 0px 14px 30px rgba(74, 44, 42, 0.22);
+}
+
+.productcard img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background-color: #efe7dc;
+    border-radius: 12px;
+    transition: 0.5s;
+}
+
+.productcard:hover img {
+    transform: scale(1.04);
+}
+
+.productcard h3 {
+    color: #4a2c2a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 16px 0 8px;
+    min-height: 50px;                    /* keeps all cards the same height */
+}
+
+.productcard p {
+    color: #a67c52;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* ----- arrow buttons in the middle of the row ----- */
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #e8b84a, #b8801a);
+    color: #2a1d12;
+    font-size: 30px;
+    line-height: 1;
+    padding-bottom: 4px;
+    cursor: pointer;
+
+    box-shadow: 0px 6px 16px rgba(74, 44, 42, 0.35);
+    transition: 0.3s;
+}
+
+.slide-btn.prev {
+    left: -12px;
+}
+
+.slide-btn.next {
+    right: -12px;
+}
+
+.slide-btn:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+/* arrow hides when there is nothing more to see in that direction */
+.slide-btn.off {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .slider {
+        padding: 0;
+    }
+
+    .slide-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 26px;
+    }
+
+    .slide-btn.prev {
+        left: 2px;
+    }
+
+    .slide-btn.next {
+        right: 2px;
+    }
+}
+
+
+/* ================================================= */
+/* SEARCH BAR, VIEW DETAILS, POPUP, FOOTER           */
+/* ================================================= */
+
+/* ==========================================================
+   extra.css  -  styles added by me (your collection.css is not changed)
+   1. Search bar (stays at the top while scrolling)
+   2. View Details button
+   3. Animated details popup
+   4. Footer
+   ========================================================== */
+
+
+/* ==========================================================
+   1. SEARCH BAR
+   ========================================================== */
+
+.search-box {
+    position: static;            /* sticks to the top while you scroll */
+    top: 12px;
+    z-index: 900;
+
+    width: 92%;
+    max-width: 720px;
+    margin: 0 auto 35px;
+    padding: 14px 16px 10px;
+
+    text-align: center;
+
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(211, 151, 30, 0.45);
+    border-radius: 22px;
+    box-shadow: 0px 8px 25px rgba(74, 44, 42, 0.2);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 5px 5px 16px;
+
+    background-color: white;
+    border: 2px solid #d9c9ad;
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+/* glow when you click inside the search bar */
+.search-form:focus-within {
+    border-color: #d3971e;
+    box-shadow: 0px 0px 0px 4px rgba(211, 151, 30, 0.25);
+}
+
+.search-icon {
+    font-size: 18px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 16px;
+}
+
+/* clear (x) button - only visible when something is typed */
+.search-clear {
+    display: none;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: #eee;
+    color: #4a2c2a;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.search-form.has-text .search-clear {
+    display: block;
+}
+
+.search-clear:hover {
+    background-color: #d3971e;
+}
+
+.search-form button[type="submit"] {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 25px;
+    background-color: #554315;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-form button[type="submit"]:hover {
+    background-color: #d3971e;
+    color: #2a1d12;
+}
+
+/* quick search buttons (chips) */
+.search-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.chip {
+    padding: 6px 14px;
+    border: 1px solid #c9b79c;
+    border-radius: 20px;
+    background-color: white;
+    color: #6d5207;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chip:hover {
+    border-color: #d3971e;
+    transform: translateY(-2px);
+}
+
+.chip.active {
+    background-color: #d3971e;
+    border-color: #d3971e;
+    color: #2a1d12;
+    font-weight: bold;
+}
+
+.search-info {
+    min-height: 20px;
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #a2390c;
+}
+
+/* products hidden by search */
+.is-hidden {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   2. VIEW DETAILS BUTTON
+   ========================================================== */
+
+.view-details {
+    margin-top: 14px;
+    padding: 10px 22px;
+
+    border: 2px solid #6d5207;
+    border-radius: 20px;
+
+    background-color: transparent;
+    color: #6d5207;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.view-details::after {
+    content: " →";
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.view-details:hover {
+    background-color: #6d5207;
+    color: white;
+}
+
+.view-details:hover::after {
+    transform: translateX(5px);
+}
+
+
+/* ==========================================================
+   3. ANIMATED DETAILS POPUP
+   The popup grows out of the product you clicked.
+   ========================================================== */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background-color: rgba(20, 12, 5, 0);
+    visibility: hidden;
+
+    /* wait until the box has shrunk, then hide */
+    transition: background-color 0.4s, visibility 0s 0.55s;
+}
+
+.modal.open {
+    background-color: rgba(20, 12, 5, 0.78);
+    visibility: visible;
+    transition: background-color 0.4s, visibility 0s;
+}
+
+.modal-box {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.5);
+
+    /* closed: small and sitting on the clicked product (JavaScript sets --from-x and --from-y) */
+    opacity: 0;
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(0.15);
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s;
+}
+
+.modal.open .modal-box {
+    opacity: 1;
+    transform: none;
+}
+
+/* image side */
+.modal-img {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background-color: rgb(224, 217, 217);
+}
+
+.modal-img img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 10px;
+
+    transform: scale(1.3);
+    transition: transform 1.2s;
+}
+
+.modal.open .modal-img img {
+    transform: scale(1);
+}
+
+/* shiny light that sweeps over the picture */
+.modal-img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-20deg);
+}
+
+.modal.open .modal-img::after {
+    animation: shine 1.2s 0.5s ease;
+}
+
+@keyframes shine {
+    to {
+        left: 140%;
+    }
+}
+
+/* text side: every line slides up one after another */
+.modal-info {
+    flex: 1;
+    padding: 35px 30px;
+    text-align: left;
+}
+
+.modal-info > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s;
+}
+
+.modal.open .modal-info > * {
+    opacity: 1;
+    transform: none;
+}
+
+.modal.open .modal-info > :nth-child(1) { transition-delay: 0.25s; }
+.modal.open .modal-info > :nth-child(2) { transition-delay: 0.32s; }
+.modal.open .modal-info > :nth-child(3) { transition-delay: 0.39s; }
+.modal.open .modal-info > :nth-child(4) { transition-delay: 0.46s; }
+.modal.open .modal-info > :nth-child(5) { transition-delay: 0.53s; }
+.modal.open .modal-info > :nth-child(6) { transition-delay: 0.60s; }
+
+.modal-tag {
+    display: inline-block;
+    background-color: #a67c52;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.modal-info h2 {
+    color: #4a2c2a;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.modal-price {
+    color: #a2390c;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.modal-desc {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.modal-specs {
+    list-style: none;
+    margin-bottom: 25px;
+    padding: 0;
+}
+
+.modal-specs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e6dcd0;
+    font-size: 15px;
+}
+
+/* the three detail rows slide in from the left */
+.modal.open .modal-specs li {
+    animation: slideIn 0.5s both;
+}
+
+.modal.open .modal-specs li:nth-child(1) { animation-delay: 0.6s; }
+.modal.open .modal-specs li:nth-child(2) { animation-delay: 0.7s; }
+.modal.open .modal-specs li:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal-specs strong {
+    color: #4a2c2a;
+}
+
+.modal-specs span {
+    color: #666;
+    text-align: right;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-btn {
+    padding: 12px 24px;
+    border: 2px solid rgb(94, 89, 89);
+    border-radius: 20px;
+    background-color: #6d5207;
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-btn:hover {
+    background-color: #d3971e;
+    color: #2a1d12;
+}
+
+.modal-btn.alt {
+    background-color: transparent;
+    color: #6d5207;
+    border-color: #6d5207;
+}
+
+.modal-btn.alt:hover {
+    background-color: #6d5207;
+    color: white;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    color: #4a2c2a;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+    transition: 0.3s;
+}
+
+.modal-close:hover {
+    background-color: #d3971e;
+    transform: rotate(90deg);
+}
+
+/* phone screens: image on top, text below */
+@media (max-width: 700px) {
+    .modal-box {
+        flex-direction: column;
+    }
+
+    .modal-info {
+        padding: 25px 20px;
+    }
+
+    .modal-img img {
+        max-height: 260px;
+    }
+}
+
+/* people who turned off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+    .modal-box,
+    .modal-img img,
+    .modal-info > *,
+    .modal-specs li {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================================
+   4. FOOTER
+   ========================================================== */
+
+.footer {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 50px 40px 0;
+
+    background-color: rgba(30, 20, 10, 0.96);
+    color: #e9dfd0;
+    font-size: 14px;
+    text-align: left;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.footer-logo {
+    color: #d3971e;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.footer h4 {
+    color: #d3971e;
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.footer p {
+    line-height: 1.6;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.footer a {
+    color: #e9dfd0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: #d3971e;
+}
+
+.news-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #7a6a55;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 16px;
+}
+
+.news-form input.invalid {
+    border-color: #bc2f2f;
+}
+
+.news-form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #d3971e;
+    color: #2a1d12;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.footer-social a {
+    border: 1px solid #7a6a55;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.footer-social a:hover {
+    border-color: #d3971e;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 40px 20px 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================
+   5. ELEGANT TOUCH  (gold lines, serif headings, soft shine)
+   ========================================================== */
+
+/* search bar: soft cream glass with a thin gold line */
+.search-box {
+    background: linear-gradient(135deg, rgba(255, 252, 245, 0.92), rgba(250, 240, 220, 0.85));
+    border: 1px solid rgba(211, 151, 30, 0.6);
+    box-shadow: 0px 10px 30px rgba(74, 44, 42, 0.18), inset 0px 1px 0px rgba(255, 255, 255, 0.9);
+}
+
+.search-form button[type="submit"] {
+    background: linear-gradient(135deg, #e8b84a, #b8801a);
+    color: #2a1d12;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.search-form button[type="submit"]:hover {
+    background: linear-gradient(135deg, #f1c862, #d3971e);
+    transform: translateY(-1px);
+    box-shadow: 0px 4px 12px rgba(184, 128, 26, 0.45);
+}
+
+.chip {
+    background-color: transparent;
+    letter-spacing: 0.3px;
+}
+
+.chip.active {
+    background: linear-gradient(135deg, #e8b84a, #b8801a);
+    box-shadow: 0px 3px 10px rgba(184, 128, 26, 0.4);
+}
+
+/* View Details button: gold outline that fills on hover */
+.view-details {
+    border: 1.5px solid #b8801a;
+    color: #7a5410;
+    letter-spacing: 0.5px;
+    background-size: 200% 100%;
+    background-image: linear-gradient(90deg, transparent 50%, #b8801a 50%);
+    background-position: 0 0;
+    transition: background-position 0.4s, color 0.4s, box-shadow 0.4s;
+}
+
+.view-details:hover {
+    background-color: transparent;
+    background-position: -100% 0;
+    color: white;
+    box-shadow: 0px 5px 14px rgba(184, 128, 26, 0.4);
+}
+
+/* popup: serif title, gold divider, soft frame */
+.modal-box {
+    border-radius: 20px;
+    box-shadow: 0px 25px 70px rgba(0, 0, 0, 0.55), 0px 0px 0px 1px rgba(211, 151, 30, 0.5);
+}
+
+.modal-img {
+    background: radial-gradient(circle at 50% 40%, #fbf6ee, #e4d9cc);
+}
+
+.modal-img img {
+    box-shadow: 0px 12px 30px rgba(74, 44, 42, 0.25);
+}
+
+.modal-tag {
+    background: transparent;
+    color: #a2390c;
+    border: 1px solid #a2390c;
+    border-radius: 20px;
+    padding: 5px 14px;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.modal-info h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    position: relative;
+}
+
+/* short gold line under the title */
+.modal-info h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #d3971e, transparent);
+}
+
+.modal-price {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #7a5410;
+}
+
+.modal-specs li {
+    border-bottom: 1px dashed #dccfba;
+}
+
+.modal-specs strong {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #7a5410;
+}
+
+.modal-btn {
+    background: linear-gradient(135deg, #7a5410, #4a2c2a);
+    border: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0px 5px 14px rgba(74, 44, 42, 0.3);
+}
+
+.modal-btn:hover {
+    background: linear-gradient(135deg, #e8b84a, #b8801a);
+    color: #2a1d12;
+    transform: translateY(-2px);
+}
+
+.modal-btn.alt {
+    background: transparent;
+    border: 1.5px solid #7a5410;
+    color: #7a5410;
+    box-shadow: none;
+}
+
+.modal-btn.alt:hover {
+    background: #7a5410;
+    color: white;
+}
+
+/* footer: gold line on top, serif logo */
+.footer {
+    border-top: 3px solid #d3971e;
+    background: linear-gradient(180deg, #2a1d12, #1a110a);
+}
+
+.footer-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.footer h4 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.footer-col ul a:hover {
+    padding-left: 6px;
+}
+
+.news-form button:hover {
+    background-color: #f1c862;
+}

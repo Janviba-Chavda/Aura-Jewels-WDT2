@@ -1,0 +1,350 @@
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+
+.navigation {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    display: flex;
+
+    gap: 100px;
+
+    margin-left: 500px;
+}
+
+
+#navlink {
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(10px, 3vw, 35px);
+
+    list-style: none;
+
+    margin-left: auto;
+
+    padding: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+#navlink li a {
+    text-decoration: none;
+
+    color: #f1eaea;
+
+    font-size: clamp(13px, 1.5vw, 16px);
+
+    font-family: Arial, sans-serif;
+
+    transition: 0.3s;
+}
+
+
+#navlink li a:hover {
+    color: #d3971e;
+
+    zoom: 1.1;
+}
+
+
+/* ========================= */
+/* SIGN IN / SIGN OUT */
+/* ========================= */
+
+#login,
+#logout {
+    padding: 10px 22px;
+
+    border-radius: 10px;
+
+    background-color: #b7a0a0;
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+
+    cursor: pointer;
+}
+
+
+#login:hover,
+#logout:hover {
+    zoom: 1.1;
+}
+
+
+/* ========================= */
+/* ACCOUNT PAGE */
+/* ========================= */
+
+.account-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: url("https://images.unsplash.com/photo-1722410180644-5955f83ec8b1?q=80&w=1170&auto=format&fit=crop");
+
+    background-size: cover;
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    padding: 100px 20px 50px;
+}
+
+
+/* ========================= */
+/* ACCOUNT BOX */
+/* ========================= */
+
+.account-box {
+
+    width: 400px;
+
+    max-width: 100%;
+
+    padding: 35px;
+
+    background-color: white;
+
+    border: 1px solid #473b1b;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 15px #ccc;
+}
+
+
+.account-box h1 {
+
+    color: #5e5126;
+
+    font-family: Georgia, serif;
+
+    margin-bottom: 20px;
+}
+
+
+.account-box h2 {
+
+    color: #624913;
+
+    margin-top: 10px;
+}
+
+
+.welcome {
+
+    color: #ca5757;
+
+    margin-top: 10px;
+}
+
+
+/* ========================= */
+/* PROFILE */
+/* ========================= */
+
+.profile {
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background-color: #f5f1e7;
+
+    border-radius: 10px;
+}
+
+
+.profile-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background-color: #6d6034;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+}
+
+
+.profile h3 {
+
+    margin-top: 15px;
+
+    color: #493b1c;
+
+    font-size: 20px;
+}
+
+
+.profile p {
+
+    color: #777;
+
+    margin-top: 5px;
+}
+
+
+/* ========================= */
+/* ACCOUNT DETAILS */
+/* ========================= */
+
+.account-details {
+
+    margin-top: 20px;
+
+    text-align: left;
+}
+
+
+.detail {
+
+    padding: 12px;
+
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+.detail h4 {
+
+    color: #624913;
+
+    margin-bottom: 5px;
+}
+
+
+.detail p {
+
+    color: #555;
+
+    font-size: 14px;
+}
+
+
+/* ========================= */
+/* ACCOUNT BUTTONS */
+/* ========================= */
+
+.account-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.account-buttons button {
+
+    flex: 1;
+
+    padding: 11px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+
+.edit-button {
+
+    background-color: #b7a0a0;
+
+    color: #2a2417;
+}
+
+
+.signout-button {
+
+    background-color: #6d6034;
+
+    color: white;
+}
+
+
+.edit-button:hover,
+.signout-button:hover {
+
+    opacity: 0.85;
+}
+
+
+/* ========================= */
+/* BACK HOME */
+/* ========================= */
+
+.back-home {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: #2a2417;
+
+    text-decoration: none;
+}
+
+
+.back-home:hover {
+
+    color: #ad9425;
+}
+
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+.footer {
+
+    position: relative;
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 15px 0;
+
+    font-size: 14px;
+
+    color: white;
+
+    background-color: #493b1c;
+
+    z-index: 1000;
+}

@@ -1,0 +1,895 @@
+/* ==========================================================
+   about.css  -  About Us page (Aura Jewels)
+   Same theme as the home and collection pages:
+   photo background, white blocks, brown and gold colours.
+   Has LIGHT and DARK mode.
+
+   1. Colours   2. Basics   3. Navigation (centered)   4. Hero
+   5. Story     6. Numbers  7. Why choose   8. Call to action
+   9. Footer   10. Animation helpers
+   ========================================================== */
+
+
+/* ==========================================================
+   1. COLOURS
+   Light mode colours are here. Dark mode changes them
+   in the "body.dark" block just below.
+   ========================================================== */
+
+:root {
+    --photo: url("https://images.unsplash.com/photo-1722410180644-ff76ef805092?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90bW9tby1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    --photo-cover: linear-gradient(transparent, transparent);   /* no cover in light mode */
+
+    --block: #ffffff;               /* white blocks */
+    --card: #fffdf9;                /* cards inside the blocks */
+    --card-line: #eadfcd;
+    --heading: #4a2c2a;
+    --subheading: #a2390c;
+    --text: #666666;
+    --soft-shadow: rgba(74, 44, 42, 0.14);
+
+    --gold: #d3971e;
+    --brown: #6d5207;
+    --grey-button: #b7a0a0;
+
+    --hero-card: rgba(255, 255, 255, 0.92);
+    --stats-bg: #6d5207;
+    --stats-number: #f2d58b;
+    --number-faded: #f0e3cc;
+}
+
+body.dark {
+    --photo-cover: linear-gradient(rgba(10, 6, 2, 0.72), rgba(10, 6, 2, 0.72));
+
+    --block: #1e1610;
+    --card: #2b2018;
+    --card-line: #4a3a28;
+    --heading: #f2d58b;
+    --subheading: #e8b84a;
+    --text: #d8ccbb;
+    --soft-shadow: rgba(0, 0, 0, 0.5);
+
+    --hero-card: rgba(30, 22, 16, 0.92);
+    --stats-bg: #3a2a10;
+    --number-faded: #4a3a28;
+}
+
+
+/* ==========================================================
+   2. BASICS
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+
+    background-color: #2a1d12;
+    background-image: var(--photo-cover), var(--photo);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* fixed backgrounds are jerky on phones */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.gold-line {
+    width: 80px;
+    height: 3px;
+    margin: 18px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+
+/* ==========================================================
+   3. NAVIGATION  (menu is in the CENTER of the page)
+   Logo on the left, menu in the middle, mode button on the right
+   ========================================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px clamp(15px, 3vw, 40px);
+
+    transition: 0.4s;
+}
+
+/* JavaScript adds this class after you scroll down */
+.navbar.scrolled {
+    padding: 10px clamp(15px, 3vw, 40px);
+    background-color: rgba(30, 20, 10, 0.92);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.logo {
+    grid-column: 1;
+    justify-self: start;
+    color: var(--gold);
+    font-size: clamp(22px, 2.4vw, 32px);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu {
+    grid-column: 2;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 40px);
+}
+
+.menu-links {
+    display: flex;
+    list-style: none;
+    gap: clamp(14px, 2.2vw, 32px);
+}
+
+.menu-links a {
+    position: relative;
+    padding: 6px 0;
+    color: #f1eaea;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* gold line grows under the link */
+.menu-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: 0.3s;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+    color: var(--gold);
+}
+
+.menu-links a:hover::after,
+.menu-links a.active::after {
+    width: 100%;
+}
+
+.menu-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* same grey buttons as your other pages */
+.btn-small {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background-color: var(--grey-button);
+    color: #222;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-small:hover {
+    background-color: var(--gold);
+    transform: scale(1.06);
+}
+
+/* DARK / LIGHT MODE BUTTON */
+.theme-btn {
+    grid-column: 3;
+    justify-self: end;
+
+    padding: 9px 16px;
+    border: 1.5px solid var(--gold);
+    border-radius: 25px;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #f5e6c4;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    background-color: var(--gold);
+    color: #2a1d12;
+}
+
+/* 3-line button (phones only) */
+.menu-btn {
+    display: none;
+    padding: 8px 10px;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background-color: var(--gold);
+    transition: 0.3s;
+}
+
+.menu-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background-color: rgba(30, 20, 10, 0.92);
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+
+    .theme-btn {
+        order: 2;
+    }
+
+    .menu-btn {
+        display: block;
+        order: 3;
+    }
+
+    /* menu becomes a panel that slides down, centered */
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 20px;
+
+        background-color: rgba(30, 20, 10, 0.97);
+        transition: 0.4s;
+    }
+
+    .menu.open {
+        max-height: 520px;
+        padding: 25px 20px 30px;
+    }
+
+    .menu-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .menu-links a {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================================
+   4. HERO  (same style as the home page: white card on the photo)
+   ========================================================== */
+
+.about-hero {
+    position: relative;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 110px 20px 90px;
+}
+
+.hero-text {
+    width: 100%;
+    max-width: 650px;
+    padding: clamp(25px, 5vw, 50px);
+
+    text-align: center;
+    background-color: var(--hero-card);
+    border-radius: 15px;
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.35);
+
+    transition: background-color 0.4s;
+}
+
+.hero-small {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.about-hero h1 {
+    color: var(--heading);
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: var(--subheading);
+    font-size: clamp(16px, 2.6vw, 20px);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* same style as "Explore Collection" on the home page */
+.hero-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border: 2px solid rgb(94, 89, 89);
+    border-radius: 20px;
+    background-color: #554315;
+    color: #f2f0ea;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: var(--gold);
+    color: #2a1d12;
+    transform: scale(1.06);
+}
+
+/* arrow at the bottom that bounces */
+.scroll-down {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background-color: rgba(30, 20, 10, 0.55);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--gold);
+    font-size: 22px;
+    text-decoration: none;
+
+    animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateX(-50%) translateY(10px);
+    }
+}
+
+
+/* ==========================================================
+   5. STORY + MISSION  (white block like the other pages)
+   ========================================================== */
+
+.story {
+    margin-bottom: 60px;
+    padding: clamp(50px, 8vw, 90px) clamp(15px, 4vw, 40px);
+    background-color: var(--block);
+    transition: background-color 0.4s;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(30px, 5vw, 70px);
+    align-items: center;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* picture with a gold frame behind it */
+.story-img {
+    position: relative;
+}
+
+.story-img::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: -20px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+}
+
+.story-img img {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: #e4d9cc;
+    box-shadow: 0px 8px 20px rgba(74, 44, 42, 0.25);
+}
+
+.story-text {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.story-card {
+    position: relative;
+    padding: 30px 30px 28px;
+    border: 1px solid var(--card-line);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    background-color: var(--card);
+    box-shadow: 0px 5px 15px var(--soft-shadow);
+    transition: 0.4s;
+}
+
+.story-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 12px 28px var(--soft-shadow);
+}
+
+.card-number {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    color: var(--number-faded);
+    font-size: 46px;
+    font-weight: bold;
+}
+
+.story-card h2 {
+    color: var(--heading);
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.story-card p {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-img::before {
+        left: -10px;
+        top: 12px;
+    }
+
+    .story-img img {
+        height: 340px;
+    }
+}
+
+
+/* ==========================================================
+   6. NUMBERS  (brown block, same brown as the contact box)
+   ========================================================== */
+
+.stats {
+    margin-bottom: 60px;
+    padding: 55px clamp(15px, 4vw, 40px);
+    background-color: var(--stats-bg);
+    transition: background-color 0.4s;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stat h3 {
+    color: var(--stats-number);
+    font-size: clamp(34px, 6vw, 52px);
+}
+
+.stat p {
+    margin-top: 6px;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 15px;
+    }
+}
+
+
+/* ==========================================================
+   7. WHY CHOOSE AURA JEWELS  (white block)
+   ========================================================== */
+
+.why {
+    margin-bottom: 60px;
+    padding: clamp(50px, 8vw, 90px) clamp(15px, 4vw, 40px);
+    text-align: center;
+    background-color: var(--block);
+    transition: background-color 0.4s;
+}
+
+.section-title {
+    color: var(--heading);
+    font-size: clamp(26px, 5vw, 35px);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 22px;
+    max-width: 1150px;
+    margin: 40px auto 0;
+}
+
+.why-card {
+    padding: 30px 16px;
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+    background-color: var(--card);
+    box-shadow: 0px 5px 15px var(--soft-shadow);
+    transition: 0.4s;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0px 12px 28px var(--soft-shadow);
+}
+
+.why-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background-color: #f2d58b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    transition: 0.5s;
+}
+
+.why-card:hover .why-icon {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.why-card h3 {
+    color: var(--heading);
+    font-size: 17px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+    .why-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .why-card {
+        padding: 25px 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================
+   8. CALL TO ACTION  (brown box)
+   ========================================================== */
+
+.cta {
+    margin-bottom: 60px;
+    padding: clamp(40px, 7vw, 70px) clamp(15px, 4vw, 40px);
+    background-color: var(--block);
+    transition: background-color 0.4s;
+}
+
+.cta-box {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(35px, 6vw, 55px) 25px;
+    border-radius: 12px;
+    text-align: center;
+    background-color: var(--brown);
+}
+
+.cta-box h2 {
+    color: #f2d58b;
+    font-size: clamp(26px, 5vw, 36px);
+    margin-bottom: 10px;
+}
+
+.cta-box p {
+    color: white;
+    font-size: clamp(15px, 2.5vw, 18px);
+    margin-bottom: 28px;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.cta-btn {
+    padding: 12px 28px;
+    border: 2px solid rgb(94, 89, 89);
+    border-radius: 20px;
+    background-color: #f2f0ea;
+    color: #4a2c2a;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.cta-btn.outline {
+    background: transparent;
+    border-color: #f2d58b;
+    color: #f2d58b;
+}
+
+.cta-btn:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #2a1d12;
+    transform: scale(1.06);
+}
+
+
+/* ==========================================================
+   9. FOOTER  (same as the other pages)
+   ========================================================== */
+
+.footer {
+    padding: 50px clamp(15px, 4vw, 40px) 0;
+    border-top: 3px solid var(--gold);
+    background: linear-gradient(180deg, #2a1d12, #1a110a);
+    color: #e9dfd0;
+    font-size: 14px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.footer h4 {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.footer p {
+    line-height: 1.6;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.footer a {
+    color: #e9dfd0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: var(--gold);
+}
+
+.footer-col ul a:hover {
+    padding-left: 6px;
+}
+
+.news-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #7a6a55;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 16px;
+}
+
+.news-form input.invalid {
+    border-color: #bc2f2f;
+}
+
+.news-form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--gold);
+    color: #2a1d12;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.news-form button:hover {
+    background-color: #f1c862;
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.footer-social a {
+    padding: 6px 12px;
+    border: 1px solid #7a6a55;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.footer-social a:hover {
+    border-color: var(--gold);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-col {
+        min-width: 0;
+    }
+}
+
+
+/* ==========================================================
+   10. ANIMATION HELPERS
+   Items with class "reveal" fade in when you scroll to them
+   (only hidden when JavaScript is working)
+   ========================================================== */
+
+.js-on .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.js-on .reveal.show {
+    opacity: 1;
+    transform: none;
+}
+
+/* people who turned off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js-on .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
